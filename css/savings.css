@@ -57,8 +57,8 @@ table.savings-table {
        Sobrescribe display:block de tables.css con mayor especificidad. */
     display: table;
 
-    /* El desplazamiento lo gestiona .table-wrapper, no la tabla. */
-    overflow: visible;
+/* Recorta las esquinas sin afectar el scroll del contenedor padre */
+overflow: hidden;
 
     /* Llena el ancho disponible si la tarjeta es suficientemente grande. */
     width: 100%;
@@ -119,6 +119,20 @@ table.savings-table {
 
     /* Los encabezados largos pueden dividirse en dos o más líneas. */
     white-space: normal;
+}
+
+/* Primera celda del encabezado */
+.savings-table tr:first-child th:first-child {
+
+    /* Redondea únicamente la esquina superior izquierda */
+    border-top-left-radius: 11px;
+}
+
+/* Última celda del encabezado */
+.savings-table tr:first-child th:last-child {
+
+    /* Redondea únicamente la esquina superior derecha */
+    border-top-right-radius: 11px;
 }
 
 /* TARGET AMOUNT (5), SAVED AMOUNT (9) y REMAINING AMOUNT (10).

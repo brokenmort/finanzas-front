@@ -2,11 +2,16 @@
 .table-wrap, .status-table { width: 100%; min-width: 0; overflow-x: auto; }
 table {
   width: 100%;
+      /* Mantiene los bordes de las celdas independientes */
   border-collapse: separate;
   border-spacing: 0;
+      /* Borde exterior de la tabla */
   border: 1px solid var(--color-border);
   border-radius: 12px;
+      /* Recorta el contenido que sobresale de sus esquinas */
+  overflow: hidden;
   margin: 0 0 20px;
+     /* Mantiene los números con un ancho uniforme */
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
@@ -28,7 +33,14 @@ tbody tr:nth-child(even) td { background: var(--color-surface-raised); }
 caption { caption-side: top; text-align: left; padding: 12px 0; font-size: 1.1rem; font-weight: 650; color: var(--color-text); }
 @media (max-width: 767px) {
   /* Some original pages do not have a table wrapper. */
-  table { display: block; overflow-x: auto; }
+  table { display: block; overflow-x: auto; }    table {
+
+        /* Permite gestionar el desplazamiento horizontal */
+        display: block;
+
+        /* Conserva el scroll horizontal cuando sea necesario */
+        overflow-x: auto;
+    }
   th, td { min-width: 100px; padding: 10px 12px; }
 }
 /* Wide or unusually dense tables can scroll even at desktop widths. */
