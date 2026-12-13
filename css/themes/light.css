@@ -1,0 +1,18 @@
+/* Optional light appearance, enabled by data-theme="light" on <html>.
+   Dark is the default. No JavaScript is required for the dark theme. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #F0F5F4;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F6F9F8;
+  --color-input: #EDF2F1;
+  --color-border: #849792;
+  --color-text: #142522;
+  --color-muted: #52635F;
+  --color-accent: #0F766E;
+  --color-accent-hover: #115E59;
+  --color-on-accent: #FFFFFF;
+  --color-accent-soft: #D7F0EB;
+  --color-overlay: rgb(13 15 18 / 55%);
+  --shadow-card: 0 8px 24px rgb(20 37 34 / 8%);
+}

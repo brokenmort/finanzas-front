@@ -1,0 +1,13 @@
+.log-form {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+}
+#edit-btn { margin: 10px auto; display: block; }
+#save-btn, #add-btn, #cancel-btn { margin: 4px; }
+.contenedor-form { width: 100%; min-width: 0; margin-bottom: 20px; }

@@ -1,0 +1,40 @@
+/* Shared page shell: no fixed page heights, hidden overflow or nested scrolling. */
+.contenedor-padre {
+  display: flex;
+  flex-direction: column;
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+  min-width: 0;
+  margin: 72px auto 32px;
+  gap: 20px;
+}
+.contenedor {
+  width: 100%;
+  min-width: 0;
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.contenedor h2 {
+  margin: 0 0 24px;
+  padding: 0;
+  color: var(--color-text);
+  text-align: left;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+.contenedor h3 {
+  margin: 0 0 16px;
+  color: var(--color-text);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 650;
+}
+#formContent { min-width: 0; margin-top: 12px; }
+@media (max-width: 767px) {
+  .contenedor-padre { margin-top: 68px; gap: 12px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .contenedor-padre { margin-top: 60px; }
+}

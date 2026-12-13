@@ -1,0 +1,17 @@
+#mes-actual {
+  margin-left: auto;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  #mes-actual { flex-basis: 100%; margin-left: 0; }
+}
+/* Standard table layout keeps columns aligned. Scroll the wrapper/page rather
+   than splitting the header and body into separate fixed-width tables. */
+.fixed-table tbody, .supp-table tbody { display: table-row-group; }
+.fixed-table thead, .supp-table thead { display: table-header-group; }
+.fixed-table tbody tr, .supp-table tbody tr { display: table-row; }
+tbody::-webkit-scrollbar { width: 8px; }
+tbody::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 10px; }

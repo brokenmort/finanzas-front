@@ -1,0 +1,29 @@
+/* Semantic roles remain independent of the brand theme.
+   The light equivalents preserve meaning with accessible contrast. */
+:root {
+  --finance-income: #34D399;
+  --finance-expense: #FB7185;
+  --finance-savings: #60A5FA;
+  --finance-loan: #FBBF24;
+  --finance-transfer: #9CA3AF;
+  --color-danger: #FB7185;
+  --color-danger-hover: #FDA4AF;
+  --color-on-danger: #0D0F12;
+}
+:root[data-theme="light"] {
+  --finance-income: #047857;
+  --finance-expense: #BE123C;
+  --finance-savings: #1D4ED8;
+  --finance-loan: #92400E;
+  --finance-transfer: #475569;
+  --color-danger: #BE123C;
+  --color-danger-hover: #9F1239;
+  --color-on-danger: #FFFFFF;
+}
+/* Optional future markup hooks; existing selectors are unchanged.
+   Pair these with visible labels and +/- signs, not color alone. */
+[data-finance="income"] { color: var(--finance-income); }
+[data-finance="expense"] { color: var(--finance-expense); }
+[data-finance="savings"] { color: var(--finance-savings); }
+[data-finance="loan"] { color: var(--finance-loan); }
+[data-finance="transfer"] { color: var(--finance-transfer); }

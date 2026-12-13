@@ -1,151 +1,217 @@
-/* Reset general */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ==========================================================
+   SIGNUP — Registro de usuario | Obsidian & Emerald
+   Ubicación: css/signup.css
+   ========================================================== */
+
+/* Importa las variables, los temas y los componentes generales. */
+@import url("general.css");
+
+/* Reutiliza el estilo de las etiquetas, los inputs y su foco. */
+@import url("components/forms.css");
+
+/* Reutiliza el fondo degradado y el centrado de las pantallas de acceso. */
+@import url("components/auth.css");
+
+/* 1. CONTENEDOR GENERAL */
+
+/* Sobrescribe el ancho de 480px del componente de autenticación.
+   Usamos el mismo selector (div.contenedor-padre) para que esta regla
+   posterior gane por orden en la cascada. */
+div.contenedor-padre {
+    /* Máximo de 840px en escritorio; en móvil ocupa el ancho disponible. */
+    width: min(100%, 840px);
+
+    /* 24px de margen vertical y centrado horizontal automático. */
+    margin: 24px auto;
+
+    /* Espacio entre el título, la tarjeta y el botón exterior. */
+    gap: clamp(12px, 2vw, 20px);
 }
 
-/* Body principal */
-body {
-    width: 100%;              /* evita overflow por 100vw en móvil */
-    max-width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto; /* Scroll global de toda la página */
-    display: flex;
-    flex-direction: column; /* Para que todo crezca verticalmente */
-    align-items: center;
-    justify-content: flex-start; /* Desde arriba */
-    padding: 20px;
-    background-image: url(../image/background.jpg);
-    background-color: rgb(197, 195, 195);
-    background-blend-mode: multiply;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: right;
-    background-attachment: fixed;
-    font-family: "Lato", serif, sans-serif;
-    font-weight: 500;
-    font-style: normal;
-}
+/* 2. ENCABEZADO */
 
-/* Contenedor padre */
-.contenedor-padre {
-    background: linear-gradient(#606c3886, #90b067);
-    display: flex;
-    flex-direction: column;
-    width: 100%;              /* usa todo el ancho disponible */
-    max-width: 450px;         /* no crece más de 450px */
-    min-width: 0;             /* permite reducirse en pantallas estrechas */
-    padding: 20px;
-    border-radius: 20px;
-    box-sizing: border-box;
-    margin: 20px auto;
-    height: auto; /* Altura automática según contenido */
-    justify-content: flex-start; /* Empieza desde arriba */
-}
-
-/* Encabezado */
 .profile-header {
+    /* Centra el título de la pantalla de registro. */
     text-align: center;
-    margin-bottom: 20px;
-    background-color: rgba(222, 222, 222, 0.176);
-    border-radius: 20px;
-    padding: 15px;
 }
 
 .profile-header h1 {
-    font-size: 24px;
-    color: #333;
+    /* Elimina los márgenes que el navegador asigna al h1. */
+    margin: 0;
+
+    /* Usa el color esmeralda del tema, también adaptable al modo claro. */
+    color: var(--color-accent);
+
+    /* Letra flexible entre 24px y 32px (si 1rem equivale a 16px). */
+    font-size: clamp(1.5rem, 3vw, 2rem);
+
+    /* Refuerza la jerarquía del título. */
+    font-weight: 700;
+
+    /* Separa discretamente las letras del encabezado en mayúsculas. */
+    letter-spacing: 0.04em;
+
+    /* Altura de línea compacta sin fijar la altura del título. */
+    line-height: 1.2;
 }
 
-/* Contenedor interno del formulario */
+/* 3. TARJETA DEL FORMULARIO */
+
+/* El fondo, el borde, el radio y la sombra vienen de layout.css.
+   Aquí solo cambiamos la distribución de los ocho campos. */
 .contenedor {
-    flex-grow: 0; /* No fuerza altura */
-    overflow: visible; /* No scroll interno */
-    padding: 20px;
-    background: rgba(222, 222, 222, 0.176);
-    border-radius: 20px;
-    margin-bottom: 20px;
-    display: flex;
+    /* Activa Grid para colocar los campos en filas y columnas. */
+    display: grid;
+
+    /* Dos columnas iguales de ancho flexible.
+       El mínimo de 0 evita que el contenido fuerce el ancho. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* Separación vertical y horizontal entre cada campo del formulario. */
+    gap: clamp(14px, 2vw, 24px);
+}
+
+/* Cada fila conserva su clase original y los labels asociados a los inputs. */
+.contenedor .form-row {
+    /* Las etiquetas quedan encima de los inputs incluso en escritorio. */
     flex-direction: column;
-    gap: 15px;
-    width: 100%;              /* asegura que no exceda el padre */
-    box-sizing: border-box;   /* padding dentro del ancho */
+
+    /* Estira los hijos para que ocupen todo el ancho de su columna. */
+    align-items: stretch;
+
+    /* El margen sobra porque Grid ya separa los campos con gap. */
+    margin: 0;
+
+    /* Separa la etiqueta del campo sin crear huecos excesivos. */
+    gap: 6px;
+
+    /* Permite que la fila se reduzca dentro de una columna estrecha. */
+    min-width: 0;
 }
 
-/* Filas del formulario */
-.form-row {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
+.contenedor .form-row label {
+    /* Anula la base horizontal de 140px del formulario compartido.
+       Al estar en columna, evita que una etiqueta ocupe 140px de alto. */
+    flex: 0 1 auto;
 
-.form-row label {
-    font-weight: bold;
-    color: #555;
-    margin-bottom: 5px;
-}
-
-.form-row input {
+    /* La etiqueta ocupa el ancho de su columna. */
     width: 100%;
-    padding: 10px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-    box-sizing: border-box;   /* evita overflow por padding */
-    max-width: 100%;
 }
 
-/* Contenedor del botón */
+.contenedor .form-row input {
+    /* Evita que el input crezca verticalmente por Flexbox. */
+    flex: 0 1 auto;
+
+    /* Usa todo el ancho de su columna. */
+    width: 100%;
+
+    /* Evita desbordamiento en móviles, incluso en el selector de fecha. */
+    min-width: 0;
+}
+
+/* 4. MENSAJES DE REGISTRO */
+
+/* Conserva el ID porque el JavaScript escribe mensajes en este div. */
+#message {
+    /* Ocupa todas las columnas del Grid. */
+    grid-column: 1 / -1;
+
+    /* Color neutro: no asumimos si el mensaje es de éxito o error.
+       Si JS asigna un color inline, este mantiene su prioridad. */
+    color: var(--color-text);
+
+    /* Centra los avisos dentro de la tarjeta. */
+    text-align: center;
+
+    /* Divide cadenas muy largas cuando no caben. */
+    overflow-wrap: anywhere;
+}
+
+/* Si JS todavía no ha escrito un mensaje, no se reserva una fila vacía. */
+#message:empty {
+    display: none;
+}
+
+/* 5. BOTÓN SIGN UP */
+
+/* El HTML usa button-container, no la clase .button compartida.
+   Por eso aplicamos los mismos tokens al selector existente. */
 .button-container {
+    /* Permite centrar horizontalmente el botón exterior de la tarjeta. */
     display: flex;
     justify-content: center;
-    padding: 10px 0;
 }
 
-.button-container input {
-    width: auto;                 /* se ajusta al texto */
-    min-width: 60%;              /* mantiene apariencia en escritorio */
-    max-width: 100%;             /* no excede el contenedor */
-    border-radius: 50px;
-    padding: 15px 24px;          /* espacio lateral para textos traducidos */
-    background-color: #a26127;
-    color: #fefae0;
-    border: none;
+#signup-btn {
+    /* Tamaño mínimo de 44px para que sea cómodo con el dedo. */
+    min-height: var(--control-height);
+
+    /* Llena el ancho en pantallas estrechas y limita el botón a 320px. */
+    width: min(100%, 320px);
+
+    /* Espacio interior vertical y horizontal. */
+    padding: 12px 18px;
+
+    /* Borde transparente para conservar el tamaño al cambiar de estado. */
+    border: 1px solid transparent;
+
+    /* Redondeado compartido de los controles (10px por defecto). */
+    border-radius: var(--radius-control);
+
+    /* Acción principal con el verde esmeralda de la marca. */
+    background: var(--color-accent);
+
+    /* Texto legible sobre el color de acento, incluso en modo claro. */
+    color: var(--color-on-accent);
+
+    /* Destaca el texto del botón frente a las etiquetas. */
+    font-weight: 700;
+
+    /* Muestra el cursor de mano en escritorio. */
     cursor: pointer;
-    box-shadow: 0px 5px 3px 3px rgba(1, 1, 1, 0.1);
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-    line-height: normal;         /* evita recorte por line-height */
-    box-sizing: border-box;      /* respeta padding al calcular ancho */
-    white-space: nowrap;         /* mantiene el texto en una línea */
+
+    /* Anima el cambio de fondo con la duración y curva globales. */
+    transition: background-color var(--motion);
 }
 
-.button-container input:hover {
-    background-color: #dda15e;
+/* Solo aplica hover en equipos con ratón o puntero de precisión. */
+@media (hover: hover) and (pointer: fine) {
+    #signup-btn:hover {
+        /* Aclara el acento en el tema oscuro al pasar el cursor. */
+        background: var(--color-accent-hover);
+    }
 }
 
-/* Responsivo */
+/* Da respuesta visual al tocar el botón, sin depender de hover. */
+#signup-btn:active {
+    background: var(--color-accent-hover);
+}
+
+/* 6. RESPONSIVE */
+
+/* En móvil y tablet estrecha, los campos pasan a una única columna. */
 @media (max-width: 600px) {
-    .contenedor-padre {
-        width: 100%;
-        padding: 16px;        /* reduce padding para ganar espacio */
-    }
     .contenedor {
-        padding: 16px;
-        gap: 12px;
+        /* Una columna flexible; conserva el orden original del HTML. */
+        grid-template-columns: minmax(0, 1fr);
     }
-    .button-container input {
+
+    #signup-btn {
+        /* El botón aprovecha todo el ancho disponible en móvil. */
         width: 100%;
-        min-width: 0;            /* en móvil ocupa el ancho disponible */
     }
 }
 
-/* Ajustes extra para pantallas muy estrechas */
-@media (max-width: 360px) {
-    body { padding: 12px; }
-    .contenedor-padre { padding: 12px; margin: 12px auto; }
-    .contenedor { padding: 12px; gap: 10px; }
-    .form-row input { padding: 9px; }
+/* Si la ventana es baja, el formulario empieza arriba y permite scroll.
+   No aplicamos una altura fija porque podría recortar campos. */
+@media (max-height: 750px) {
+    body {
+        /* El eje principal de Flexbox es vertical, según auth.css. */
+        justify-content: flex-start;
+    }
+
+    div.contenedor-padre {
+        /* Reduce el margen superior e inferior en ventanas bajas. */
+        margin: 12px auto;
+    }
 }

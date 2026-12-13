@@ -1,1 +1,5 @@
-@import url(general.css);
+/* No report-specific markup was supplied. Shared styles are ready for reports. */
+@import url("general.css");
+@import url("components/profile-header.css");
+@import url("components/forms.css");
+@import url("components/tables.css");

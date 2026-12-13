@@ -1,0 +1,18 @@
+.contenedor-padre { --page-max: 850px; }
+.custom-file-upload { display: inline-flex; align-items: center; gap: 8px; }
+/* Visually hidden, but still accessible via keyboard and associated labels. */
+input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.custom-file-upload:focus-within { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.profile-header { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 480px) {
+  .profile-info { align-items: flex-start; }
+}

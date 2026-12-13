@@ -1,0 +1,17 @@
+/* Brand colors only. Financial meaning is defined in core/finance.css. */
+:root {
+  color-scheme: dark;
+  --color-bg: #0D0F12;
+  --color-surface: #181C21;
+  --color-surface-raised: #20262D;
+  --color-input: #2B323B;
+  --color-border: #46515D;
+  --color-text: #F4F4F5;
+  --color-muted: #9CA3AF;
+  --color-accent: #2DD4BF;
+  --color-accent-hover: #5EEAD4;
+  --color-on-accent: #0D0F12;
+  --color-accent-soft: #173D39;
+  --color-overlay: rgb(0 0 0 / 70%);
+  --shadow-card: 0 8px 24px rgb(0 0 0 / 14%);
+}

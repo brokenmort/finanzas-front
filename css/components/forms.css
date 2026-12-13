@@ -1,0 +1,73 @@
+/* Existing label/input wrappers: flexible at desktop, stacked on narrow displays. */
+.group, .form-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  width: 100%;
+  margin: 12px 0;
+}
+.group label, .form-row label {
+  flex: 0 0 140px;
+  max-width: 100%;
+  text-align: left;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+label { font-weight: 600; }
+.split-select, .info-box {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 0;
+}
+.info-box input, .split-select select, .form-row input,
+.contenedor .credentials input,
+.contenedor textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-input);
+  color: var(--color-text);
+  font-size: 1rem;
+  transition: border-color var(--motion);
+}
+.form-row input { flex: 1 1 0; }
+.info-box input:focus, .split-select select:focus,
+.form-row input:focus, .contenedor .credentials input:focus,
+.contenedor textarea:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+input::placeholder, textarea::placeholder { color: var(--color-muted); opacity: 1; }
+.split-select select {
+  appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+}
+.split-select::after {
+  content: "▼";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--color-accent);
+  font-size: .75rem;
+  pointer-events: none;
+}
+select option { background: var(--color-surface); color: var(--color-text); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--color-accent); }
+.group .checkbox { display: flex; align-items: center; gap: 8px; }
+.group input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; flex: 0 0 auto; }
+.group .checkbox label { flex: 0 1 auto; }
+@media (max-width: 767px) {
+  .group, .form-row { flex-direction: column; align-items: stretch; gap: 6px; }
+  .group label, .form-row label { flex: 0 1 auto; width: 100%; }
+  .split-select, .info-box, .form-row input { flex: 0 1 auto; width: 100%; }
+}
+.info-box input, .form-row input, input[type="number"] { font-variant-numeric: tabular-nums; }

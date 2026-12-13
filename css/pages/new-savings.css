@@ -1,0 +1,12 @@
+.savings-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.savings-details > * { min-width: 0; }
+.savings-details .group { flex-direction: column; align-items: stretch; }
+.savings-details .group label, .savings-details .split-select, .savings-details .info-box { flex: 0 1 auto; }
+.contenedor::-webkit-scrollbar { width: 8px; }
+.contenedor::-webkit-scrollbar-track { background: var(--color-surface); }
+.contenedor::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 10px; }
+.contenedor::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }

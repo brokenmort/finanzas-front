@@ -9,41 +9,56 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
-  <style>
-    .logout-btn {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      padding: 8px 16px;
-      border: none;
-      border-radius: 8px;
-      background-color: #dc3545;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .logout-btn:hover {
-      background-color: #b02a37;
-    }
-  </style>
 </head>
 <body>
  
 
   <!-- Perfil -->
-  <a href="profile.html">
+<!-- Botón de administración -->
+<button class="admin-btn"
+        id="adminBtn"
+        style="display:none"
+        title="Administración">
+    Admin
+</button>
+
+<!-- Perfil -->
+<a href="profile.html">
     <div class="profile">
-      <button class="admin-btn" id="adminBtn" style="display:none" title="Administración">Admin</button>
-      <div class="username" id="username">Usuario</div>
-      <div class="profile-image-preview" id="homeProfileImagePreview">
-        <i class="bi bi-person" id="homeProfileIcon"></i>
-        <img id="homeProfileImage" alt="Profile image" loading="eager" decoding="async">
-      </div>
-      <div class="hidden-text">PROFILE</div>
-       <button class="logout-btn" id="logoutBtn">Cerrar Sesión</button>
+
+        <div class="username" id="username">
+            Usuario
+        </div>
+
+        <div class="profile-image-preview"
+             id="homeProfileImagePreview">
+
+            <i class="bi bi-person"
+               id="homeProfileIcon"></i>
+
+            <img id="homeProfileImage"
+                 alt="Profile image"
+                 loading="eager"
+                 decoding="async">
+
+        </div>
+
+        <div class="hidden-text">PROFILE</div>
+
     </div>
-  </a>
+</a>
+
+<!-- Botón de cerrar sesión -->
+<button type="button"
+        class="logout-btn"
+        id="logoutBtn"
+        title="Cerrar sesión"
+        aria-label="Cerrar sesión">
+
+    <i class="bi bi-box-arrow-right"
+       aria-hidden="true"></i>
+
+</button>
 
   <!-- Menú inferior -->
   <div class="bottom-bar">
@@ -68,7 +83,7 @@
   </div>
 
   <!-- Asociamos el JS externo -->
-  <script src="js/config.js"></script>
-  <script src="js/home.js"></script>
+ <!-- <script src="js/config.js"></script>
+  <script src="js/home.js"></script>//-->
 </body>
 </html>

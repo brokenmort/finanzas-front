@@ -1,0 +1,42 @@
+.button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  margin-top: 16px;
+}
+.contenedor .button input,
+.modal-content button,
+#search-btn, #suppSearchBtn, #fixSearchBtn,
+#edit-btn, #save-btn, #add-btn, #cancel-btn,
+.custom-file-upload {
+  min-height: var(--control-height);
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--motion), border-color var(--motion);
+}
+.contenedor .button input { flex: 1 1 150px; }
+.contenedor .button a { text-decoration: none; }
+.contenedor .button a input { width: 100%; }
+.contenedor .button input:hover, .modal-content button:hover,
+#search-btn:hover, #suppSearchBtn:hover, #fixSearchBtn:hover,
+#edit-btn:hover, #save-btn:hover, #add-btn:hover, #cancel-btn:hover,
+.custom-file-upload:hover { background: var(--color-accent-hover); }
+#cancel-btn, .contenedor .button #cancel-btn {
+  background: var(--color-input);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+#cancel-btn:hover, .contenedor .button #cancel-btn:hover { background: var(--color-surface-raised); border-color: var(--color-accent); }
+@media (max-width: 480px) {
+  .button > input, .button > button, .button > a { width: 100%; flex-basis: 100%; }
+}

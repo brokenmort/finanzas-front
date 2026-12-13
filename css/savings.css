@@ -1,161 +1,199 @@
-@import url(general.css);
+/* ==========================================================
+   SAVINGS — Gestión de ahorros | Obsidian & Emerald
+   Ubicación: css/savings.css
+   ========================================================== */
 
-/* Reset y fondo */
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  font-family: "Lato", sans-serif;
-  background-image: url(../image/background.jpg);
-  background-color: rgb(197, 195, 195);
-  background-blend-mode: multiply;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  overflow-x: hidden;
+/* Importa variables, temas, layout, botones y navegación. */
+@import url("general.css");
+
+/* Reutiliza las reglas del avatar y del nombre del usuario.
+   Conserva los IDs baseProfileImage y displayName. */
+@import url("components/profile-header.css");
+
+/* Importa los estilos comunes de tablas: bordes, filas alternas,
+   cabeceras, tipografía numérica y ajustes para pantallas estrechas. */
+@import url("components/tables.css");
+
+/* 1. CONTENEDOR DE AHORROS */
+
+/* No volvemos a declarar .contenedor-padre, .contenedor, ni .username:
+   los componentes compartidos ya los estilizan. */
+.savingsInfo {
+    /* Aprovecha el ancho de la tarjeta principal. */
+    width: 100%;
+
+    /* Permite encoger el bloque sin que la tabla fuerce su ancho. */
+    min-width: 0;
+
+    /* Separa la tabla de la sección de perfil. */
+    margin-top: 16px;
 }
 
-/* Contenedor principal y tarjeta interna */
-.contenedor-padre {
-  background: linear-gradient(#606c3886, #90b067);
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1000px;
-  min-width: 300px;
-  padding: 20px 30px;
-  border-radius: 20px;
-  margin: 20px auto;
-  box-sizing: border-box;
+/* 2. ÁREA DE DESPLAZAMIENTO DE LA TABLA */
+
+/* La tabla posee diez columnas; en móviles es preferible desplazarla
+   horizontalmente en lugar de comprimir o esconder información. */
+.table-wrapper {
+    /* Usa el ancho disponible dentro de la tarjeta. */
+    width: 100%;
+
+    /* Impide que el ancho mínimo de la tabla ensanche este contenedor. */
+    min-width: 0;
+
+    /* Limita el contenedor al ancho de su elemento padre. */
+    max-width: 100%;
+
+    /* El scroll horizontal aparece solo cuando la tabla no cabe. */
+    overflow-x: auto;
+
+    /* Deja aire entre la tabla y los botones, incluido el scrollbar. */
+    padding-bottom: 4px;
 }
 
-.contenedor {
-  width: 100%;
-  background: rgba(222, 222, 222, 0.176);
-  border-radius: 50px;
-  padding: 30px;
-  box-shadow: 0px 10px 15px rgba(1,1,1,0.1);
-  box-sizing: border-box;
+/* 3. TABLA DE AHORROS */
+
+table.savings-table {
+    /* Conserva la estructura de tabla incluso en móviles.
+       Sobrescribe display:block de tables.css con mayor especificidad. */
+    display: table;
+
+    /* El desplazamiento lo gestiona .table-wrapper, no la tabla. */
+    overflow: visible;
+
+    /* Llena el ancho disponible si la tarjeta es suficientemente grande. */
+    width: 100%;
+
+    /* Mantiene diez columnas legibles (aprox. 110px por columna).
+       Si la pantalla es más estrecha, se podrá deslizar la tabla. */
+    min-width: 1100px;
+
+    /* Deja que el navegador distribuya anchos según el contenido. */
+    table-layout: auto;
+
+    /* Elimina el margen inferior de la tabla común.
+       La separación de las acciones se controla en .button. */
+    margin: 0;
 }
 
-/* Encabezado con avatar + nombre */
-.username {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.profile-image-preview {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  border: 3px solid #a26127;
-  background-color: #f0f0f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-size: 3em;
-  color: #a26127;
-  flex-shrink: 0;
-}
-
-#baseProfileImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  display: none;
-}
-
-.profile-info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 10px;
-}
-
-#displayName {
-  font-size: 1.8em;
-  font-weight: bold;
-  margin: 0;
-}
-
-.button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.contenedor .button input {
-  flex: 1;
-  min-width: 120px;
-  border-radius: 500px;
-  padding: 10px;
-  background-color: #a26127;
-  color: #fefae0;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0px 5px 3px 3px rgba(1, 1, 1, 0.1);
-  font-size: clamp(12px, 1.5vw, 16px);
-}
-
-.contenedor .button input:hover {
-  background-color: #dda15e;
-  transition: 0.3s;
-}
-
-/* ===== TABLA ===== */
-.savings-table {
-  width: 100%; /* ocupa todo el ancho del contenedor */
-  border-collapse: separate;
-  border-radius: 15px;
-  border-spacing: 0;
-  box-shadow: 0px 5px 3px 3px rgba(1, 1, 1, 0.1);
-  margin: 10px 0;
-  table-layout: fixed; /* ajusta columnas al ancho disponible */
-}
-
+/* Título que ya tienes dentro del caption, sin añadir HTML. */
 .savings-table caption {
-  text-align: center;
-  text-shadow: 2px 1px rgba(0, 0, 0, 0.221);
-  font-size: clamp(14px, 2vw, 18px);
-  padding: 20px;
-  margin-bottom: 0;
-  border-radius: 20px 20px 0 0;
-  background-color: #606C38;
-  color: #0c0c0c;
-  border: none;
+    /* Utiliza el azul semántico de ahorros, separado del color de marca. */
+    color: var(--finance-savings);
+
+    /* Destaca la categoría sin depender solamente de su color. */
+    font-weight: 700;
+
+    /* Tamaño adaptable de 18 a 24px aproximadamente. */
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+
+    /* Añade una marca de categoría a la izquierda del título. */
+    border-inline-start: 4px solid var(--finance-savings);
+
+    /* 8px verticales y 12px horizontales dentro de la cabecera. */
+    padding: 8px 12px;
+
+    /* Separa el título de la primera fila de la tabla. */
+    margin-bottom: 12px;
+}
+
+/* 4. CABECERAS Y CELDAS */
+
+/* Funciona con tus <tr> directos: el navegador suele añadir tbody
+   aunque no figure explícitamente en el HTML.
+   No necesitamos crear un thead ni cambiar la estructura. */
+.savings-table th,
+.savings-table td {
+    /* Da a las columnas un ancho mínimo razonable. */
+    min-width: 104px;
+
+    /* Centra verticalmente valores cuando una fila ocupa varias líneas. */
+    vertical-align: middle;
 }
 
 .savings-table th {
-  color: #DDA15E;
-  background-color: #778647;
-  padding: 20px 8px;
-  text-align: center;
-  word-wrap: break-word;
-  font-size: clamp(12px, 1.5vw, 13px);
+    /* Tamaño más compacto de cabecera para diez columnas. */
+    font-size: 0.8rem;
+
+    /* Separa ligeramente las letras de los títulos en mayúsculas. */
+    letter-spacing: 0.025em;
+
+    /* Los encabezados largos pueden dividirse en dos o más líneas. */
+    white-space: normal;
 }
 
-.savings-table td {
-  background-color: #dceda19a;
-  padding: 20px 8px;
-  text-align: center;
-  word-wrap: break-word;
-  font-size: clamp(12px, 1.5vw, 14px);
+/* TARGET AMOUNT (5), SAVED AMOUNT (9) y REMAINING AMOUNT (10).
+   nth-child(n) selecciona la celda que ocupa esa posición en cada fila. */
+.savings-table th:nth-child(5),
+.savings-table th:nth-child(9),
+.savings-table th:nth-child(10),
+.savings-table td:nth-child(5),
+.savings-table td:nth-child(9),
+.savings-table td:nth-child(10) {
+    /* Las cantidades se alinean a la derecha para compararlas mejor. */
+    text-align: right;
 }
 
-
-/* Responsive */
-@media (max-width: 768px) {
-  .contenedor-padre { padding: 16px; margin: 10px; }
-  .contenedor { padding: 16px; }
-  .username { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .profile-image-preview { width: 100px; height: 100px; }
+/* Resalta únicamente el importe ya ahorrado con su color semántico. */
+.savings-table td:nth-child(9) {
+    color: var(--finance-savings);
+    font-weight: 700;
 }
 
+/* 5. ACCIONES */
+
+/* Add-btn y Log-btn ya reciben los estilos de botones comunes
+   por el selector .contenedor .button input, con sus IDs originales. */
+.contenedor .button {
+    /* Separa visualmente las acciones de la tabla. */
+    margin-top: 20px;
+}
+
+/* Add Savings es la acción principal (acento común).
+   Log Savings es secundaria, con un fondo oscuro y borde visible. */
+.contenedor .button #Log-btn {
+    background: var(--color-surface-raised);
+    color: var(--color-accent);
+    border-color: var(--color-border);
+}
+
+/* Neutraliza el hover global para no dejar un color incorrecto en táctil. */
+.contenedor .button #Log-btn:hover {
+    background: var(--color-surface-raised);
+}
+
+/* Resalta la acción secundaria con el acento suave cuando se enfoca
+   mediante teclado o se pulsa en una pantalla táctil. */
+.contenedor .button #Log-btn:focus-visible,
+.contenedor .button #Log-btn:active {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
+}
+
+/* En ratón, aplica el verdadero efecto hover de la acción secundaria. */
+@media (hover: hover) and (pointer: fine) {
+    .contenedor .button #Log-btn:hover {
+        background: var(--color-accent-soft);
+        border-color: var(--color-accent);
+    }
+}
+
+/* 6. RESPONSIVE */
+
+/* Ajusta la separación de celdas en pantallas estrechas.
+   Conservamos todas las columnas y el scroll horizontal del wrapper. */
+@media (max-width: 767px) {
+    .savings-table th,
+    .savings-table td {
+        /* Reduce el padding sin eliminar espacio entre valores. */
+        padding: 10px 12px;
+    }
+}
+
+/* En teléfonos estrechos, cada acción recibe su propia fila.
+   El componente buttons.css ya establece el ancho completo a 480px. */
+@media (max-width: 480px) {
+    .contenedor .button {
+        /* Separa los dos botones de forma uniforme. */
+        gap: 10px;
+    }
+}

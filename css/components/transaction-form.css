@@ -1,0 +1,6 @@
+/* Creation forms share a readable maximum width. */
+.contenedor-padre { --page-max: 850px; }
+.contenedor .button { margin-top: 24px; }
+@media (min-width: 1024px) {
+  .contenedor { padding: 32px 40px; }
+}

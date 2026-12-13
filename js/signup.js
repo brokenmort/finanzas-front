@@ -91,3 +91,16 @@
 
   console.info("[signup] API_BASE:", (typeof window.API_BASE === "string" && window.API_BASE) || window.location.origin);
 })();
+// Obtiene el campo de teléfono mediante su ID.
+const phoneInput = document.getElementById("phone");
+
+// Ejecuta la función cada vez que cambia el contenido del campo.
+phoneInput.addEventListener("input", function () {
+
+    // Elimina todos los caracteres excepto números y el signo +.
+    this.value = this.value.replace(/[^0-9+]/g, "");
+
+    // Elimina cualquier signo + que no esté al inicio.
+    this.value = this.value.replace(/(?!^)\+/g, "");
+
+});

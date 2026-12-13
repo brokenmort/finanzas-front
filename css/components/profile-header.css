@@ -1,0 +1,34 @@
+.username {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.profile-image-preview {
+  width: clamp(64px, 9vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  background: var(--color-input);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+#baseProfileImage, #walletProfileImage, #homeProfileImage, #profileImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: none; /* Existing JavaScript reveals the image. */
+}
+.profile-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+#displayName { font-size: clamp(1.15rem, 2.5vw, 1.6rem); font-weight: 700; margin: 0; }
+@media (max-width: 400px) {
+  .username { gap: 10px; }
+  .profile-image-preview { width: 56px; }
+}

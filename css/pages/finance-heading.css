@@ -1,0 +1,2 @@
+/* A subtle category marker. Brand buttons remain emerald on every page. */
+.contenedor h2 { border-inline-start: 4px solid var(--page-finance); padding-inline-start: 12px; }

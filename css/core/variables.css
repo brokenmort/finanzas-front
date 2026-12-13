@@ -1,0 +1,11 @@
+:root {
+  --font-ui: Inter, Manrope, "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 18px;
+  --radius-control: 10px;
+  --page-gutter: clamp(12px, 3vw, 36px);
+  --card-padding: clamp(16px, 3vw, 32px);
+  --gap: 12px;
+  --control-height: 44px;
+  --page-max: 1200px;
+  --motion: 160ms ease;
+}

@@ -1,0 +1,31 @@
+/* Login, password recovery, verification code and new password share this layout. */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  padding: var(--page-gutter);
+  background: radial-gradient(ellipse at 50% 0%, var(--color-accent-soft), transparent 55%), var(--color-bg);
+}
+div.contenedor-padre {
+  width: min(100%, 480px);
+  margin: 24px auto;
+}
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.contenedor h2 { text-align: center; }
+.contenedor p { text-align: center; margin: 0; color: var(--color-muted); }
+.contenedor p a { color: var(--color-accent); font-weight: 600; cursor: pointer; }
+.contenedor .credentials { width: 100%; min-width: 0; }
+.contenedor .credentials label { display: block; color: var(--color-muted); margin-bottom: 6px; }
+.contenedor .credentials input { margin: 0 0 14px; }
+.contenedor .button { margin-top: 8px; }
+.contenedor .button input { width: 100%; }
+@media (max-height: 600px) {
+  body { justify-content: flex-start; }
+  div.contenedor-padre { margin: 12px auto; }
+}
+body:has(> .top-bar) { padding-top: max(68px, var(--page-gutter)); }
