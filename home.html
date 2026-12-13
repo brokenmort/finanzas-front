@@ -23,19 +23,21 @@
 </button>
 
 <!-- Perfil -->
+<!-- Enlace que permite acceder a la página de perfil -->
 <a href="profile.html">
+
+    <!-- Tarjeta principal del perfil -->
     <div class="profile">
 
-        <div class="username" id="username">
-            Usuario
-        </div>
-
+        <!-- Contenedor circular de la foto de perfil -->
         <div class="profile-image-preview"
              id="homeProfileImagePreview">
 
+            <!-- Icono predeterminado si no hay foto -->
             <i class="bi bi-person"
                id="homeProfileIcon"></i>
 
+            <!-- Imagen de perfil gestionada mediante JS -->
             <img id="homeProfileImage"
                  alt="Profile image"
                  loading="eager"
@@ -43,7 +45,10 @@
 
         </div>
 
-        <div class="hidden-text">PROFILE</div>
+        <!-- Nombre del usuario debajo de la foto -->
+        <div class="username" id="username">
+            Usuario
+        </div>
 
     </div>
 </a>

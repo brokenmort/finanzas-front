@@ -11,12 +11,20 @@ body {
   left: 50%;
   transform: translateX(-50%);
   width: min(480px, calc(100% - 220px));
-  min-height: 60px;
-  padding: 10px 16px;
+    /* Altura mínima necesaria para la nueva distribución */
+    min-height: 108px;
+    /* Espacio interno: 10px verticales y 16px horizontales */
+    padding: 10px 16px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+      /* Coloca los elementos uno debajo del otro */
+  flex-direction: column;
+    /* Centra horizontalmente la foto y el nombre */
+    align-items: center;
+
+    /* Centra verticalmente el contenido de la tarjeta */
+    justify-content: center;
+    /* Separación entre la foto y el nombre del usuario */
+    gap: 8px;
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
@@ -26,11 +34,32 @@ body {
   transition: border-color var(--motion);
 }
 .profile:hover, .profile:focus-within { border-color: var(--color-accent); }
-.profile .profile-image-preview { width: 44px; font-size: 1.1rem; }
-.profile .username, .username {
-  font-size: 1rem;
-  color: var(--color-text);
-  margin: 0;
+.profile .profile-image-preview { width: 70px; font-size: 1.1rem; } 
+.profile .username {
+
+    /* Mantiene el nombre visible permanentemente */
+    display: block;
+
+    /* Centra el texto debajo de la imagen */
+    text-align: center;
+
+    /* Tamaño de la letra */
+    font-size: 1.1rem;
+
+    /* Grosor de la letra */
+    font-weight: 600;
+
+    /* Color de texto definido en nuestro tema */
+    color: var(--color-text);
+
+    /* Elimina los márgenes externos */
+    margin: 0;
+
+    /* Limita el ancho del nombre al de la tarjeta */
+    max-width: 100%;
+
+    /* Permite dividir nombres demasiado largos */
+    overflow-wrap: anywhere;
 }
 .logout-btn, .admin-btn {
   position: fixed;
@@ -195,9 +224,6 @@ i { font-size: 1.35rem; }
     /* Posiciona el borde izquierdo de la tarjeta
        en el centro horizontal de la pantalla. */
     left: 50%;
-
-    /* Desplaza la tarjeta hacia la izquierda la mitad
-       de su propio ancho, consiguiendo un centrado exacto. */
     transform: translateX(-50%);
 
     /* Ocupa el ancho disponible de la pantalla menos 136px.
@@ -205,19 +231,16 @@ i { font-size: 1.35rem; }
        y dejar espacio para el botón de cerrar sesión. */
     width: calc(100% - 136px);
 
-    /* Establece una altura mínima de 52px.
-       Permite que la tarjeta crezca si el contenido
-       necesita más espacio. */
-    min-height: 52px;
+        /* Altura mínima de la tarjeta en móviles */
+        min-height: 96px;
 
     /* Establece el espacio interior de la tarjeta:
        6px arriba y abajo.
        12px a la izquierda y a la derecha. */
     padding: 6px 12px;
 
-    /* Establece una separación de 8px entre los elementos
-       hijos del contenedor Flexbox: nombre, avatar y texto. */
-    gap: 8px;
+        /* Reduce la separación entre la foto y el nombre */
+        gap: 6px;
 }
 
     .logout-btn {
@@ -225,13 +248,38 @@ i { font-size: 1.35rem; }
         right: 12px;
     }
 
-    .admin-btn {
-        top: 74px;
-        left: 12px;
-    }
+.admin-btn {
+
+    /* Distancia respecto al borde superior */
+    top: 14px;
+
+    /* Distancia respecto al borde izquierdo */
+    left: 12px;
+
+    /* Evita posicionamientos desde el lado derecho */
+    right: auto;
+
+    /* Establece un tamaño cuadrado para el botón */
+    width: 44px;
+    height: 44px;
+
+    /* Elimina el padding para evitar que aumente de tamaño */
+    padding: 0;
+
+    /* Reduce el tamaño del texto para que quepa */
+    font-size: 0.75rem;
+
+    /* Centra horizontalmente el texto */
+    text-align: center;
+}
 
     .profile .profile-image-preview {
-        width: 36px;
+        width: 44px;
+    }
+        .profile .username {
+
+        /* Reduce ligeramente el tamaño del nombre */
+        font-size: 0.9rem;
     }
 
 }
