@@ -1,13 +1,536 @@
+/* ==========================================================
+   COMPONENTE: LOGS
+   Estilos compartidos por las páginas de historial.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. FORMULARIO DE REGISTRO
+   ========================================================== */
+
 .log-form {
-  width: 100%;
-  min-width: 0;
-  margin: 0 0 20px;
-  padding: clamp(12px, 2vw, 24px);
-  background: var(--color-surface-raised);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  color: var(--color-text);
+
+    /* Ocupa todo el ancho disponible */
+    width: 100%;
+
+    /* Permite reducir el ancho en pantallas pequeñas */
+    min-width: 0;
+
+    /* Separación inferior */
+    margin: 0 0 20px;
+
+    /* Espacio interno adaptable al tamaño de pantalla */
+    padding: clamp(12px, 2vw, 24px);
+
+    /* Colores definidos en nuestro tema */
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+
+    /* Borde y esquinas redondeadas */
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
 }
-#edit-btn { margin: 10px auto; display: block; }
-#save-btn, #add-btn, #cancel-btn { margin: 4px; }
-.contenedor-form { width: 100%; min-width: 0; margin-bottom: 20px; }
+
+/* Botón Edit */
+#edit-btn {
+    margin: 10px auto;
+    display: block;
+}
+
+/* Separación entre los botones del formulario */
+#save-btn,
+#add-btn,
+#cancel-btn {
+    margin: 4px;
+}
+
+/* Contenedor general del formulario */
+.contenedor-form {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================================
+   2. CONTENEDOR DE LA TABLA
+   ========================================================== */
+
+.log-history-scroll {
+
+    /* Impide que la tabla desborde toda la página */
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    /* Activa el desplazamiento horizontal si es necesario */
+    overflow-x: auto;
+
+    /* Espacio inferior para la barra de desplazamiento */
+    padding-bottom: 4px;
+}
+
+.log-history-scroll .history-details {
+
+    /* Conserva el comportamiento natural de una tabla */
+    display: table;
+
+    width: 100%;
+
+    /* Ancho mínimo para mantener las columnas legibles */
+    min-width: 300px;
+
+    margin: 0;
+
+    /* Recorta las esquinas que puedan sobresalir */
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   3. ESQUINAS REDONDEADAS
+   ========================================================== */
+
+/* Esquina superior izquierda */
+.history-details thead tr:first-child th:first-child {
+    border-top-left-radius: 11px;
+}
+
+/* Esquina superior derecha */
+.history-details thead tr:first-child th:last-child {
+    border-top-right-radius: 11px;
+}
+
+/* Esquina inferior izquierda */
+.history-details tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 11px;
+}
+
+/* Esquina inferior derecha */
+.history-details tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 11px;
+}
+
+
+/* ==========================================================
+   4. FILAS SELECCIONABLES
+   ========================================================== */
+
+/* Aplicamos los estilos directamente a las celdas */
+#historyBody tr.log-selectable > td {
+
+    /* Muestra el cursor de selección */
+    cursor: pointer;
+
+    /* Suaviza los cambios de color */
+    transition:
+        background-color var(--motion),
+        color var(--motion);
+}
+
+
+/* Botón interno que permite seleccionar mediante el teclado */
+#historyBody .log-row-select {
+
+    display: block;
+
+    /* Ocupa todo el ancho de la celda */
+    width: 100%;
+
+    /* Elimina la apariencia visual de botón */
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+
+    /* Hereda el texto y color de la celda */
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+   5. EFECTO HOVER
+   ========================================================== */
+
+/* Solo en dispositivos compatibles con hover */
+@media (hover: hover) {
+
+    #historyBody tr.log-selectable:hover > td {
+
+        /* Fondo esmeralda suave */
+        background-color: var(--color-accent-soft);
+
+        /* Texto esmeralda */
+        color: var(--color-accent);
+    }
+}
+
+
+/* ==========================================================
+   6. FILA SELECCIONADA PERMANENTEMENTE
+   ========================================================== */
+
+/* JavaScript añade is-selected cuando seleccionamos una fila */
+#historyBody tr.log-selectable.is-selected > td {
+
+    /* Conserva el fondo esmeralda aunque retiremos el cursor */
+    background-color: var(--color-accent-soft);
+
+    /* Mantiene el texto en verde esmeralda */
+    color: var(--color-accent);
+}
+
+/* Añade una marca visual en el extremo izquierdo */
+#historyBody tr.log-selectable.is-selected > td:first-child {
+
+    /* Línea esmeralda interior de 3px */
+    box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+/* Resalta la fila cuando se navega mediante el teclado */
+#historyBody tr.log-selectable:has(.log-row-select:focus-visible) > td {
+
+    background-color: var(--color-accent-soft);
+
+    color: var(--color-accent);
+}
+
+
+/* ==========================================================
+   7. MENSAJE DE SELECCIÓN
+   ========================================================== */
+
+#logSelectionMessage {
+
+    /* Reserva espacio para evitar saltos de contenido */
+    min-height: 1.5em;
+
+    margin: 12px 0 0;
+
+    /* Color secundario del tema */
+    color: var(--color-muted);
+
+    font-size: 0.9rem;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   8. ESTILO GENERAL DE LOS BOTONES DE ELIMINACIÓN
+   ========================================================== */
+
+#deleteLogBtn,
+#confirmDeleteLogBtn,
+#cancelDeleteLogBtn {
+
+    /* Altura mínima común de nuestros botones */
+    min-height: var(--control-height);
+
+    padding: 10px 18px;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-control);
+
+    font-weight: 650;
+
+    transition:
+        background-color var(--motion),
+        color var(--motion),
+        border-color var(--motion);
+}
+
+
+/* ==========================================================
+   10. DELETE LOG HABILITADO
+   ========================================================== */
+
+/* Se aplica cuando JavaScript elimina el estado disabled */
+#deleteLogBtn:not(:disabled),
+#confirmDeleteLogBtn:not(:disabled) {
+
+    /* Mantiene visible el fondo esmeralda de la fila */
+    background: transparent;
+
+    /* Aplica el color rojo a las líneas del icono */
+    color: var(--color-danger);
+
+    /* Dibuja el borde rojo del recuadro */
+    border: 1px solid var(--color-danger);
+
+    /* Mantiene el cursor de selección */
+    cursor: pointer;
+}
+
+/* Efecto hover del botón habilitado */
+#deleteLogBtn:not(:disabled):hover,
+#confirmDeleteLogBtn:not(:disabled):hover {
+
+    background: var(--color-danger-hover);
+}
+
+
+/* ==========================================================
+   11. BOTONES DEL MODAL
+   ========================================================== */
+
+/* Botón para cancelar la eliminación */
+#cancelDeleteLogBtn {
+
+    background: var(--color-input);
+
+    color: var(--color-text);
+
+    border-color: var(--color-border);
+
+    cursor: pointer;
+}
+
+/* Hover del botón Cancel */
+#cancelDeleteLogBtn:not(:disabled):hover {
+
+    background: var(--color-surface-raised);
+
+    border-color: var(--color-accent);
+}
+
+/* Botones temporalmente deshabilitados durante la eliminación */
+#confirmDeleteLogBtn:disabled,
+#cancelDeleteLogBtn:disabled {
+
+    background: var(--color-input);
+
+    color: var(--color-muted);
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   12. MODAL DE CONFIRMACIÓN
+   ========================================================== */
+
+.log-delete-dialog {
+
+    /* Ancho máximo de 480px, adaptable a pantallas pequeñas */
+    width: min(480px, calc(100% - 32px));
+    max-width: 100%;
+
+    /* Evita que el modal sobrepase la altura disponible */
+    max-height: calc(100dvh - 32px);
+
+    /* Centra el modal */
+    margin: auto;
+
+    padding: var(--card-padding);
+
+    /* Permite desplazarse cuando el contenido no cabe */
+    overflow: auto;
+
+    /* Colores del tema activo */
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-card);
+
+    box-shadow: var(--shadow-card);
+}
+
+/* Fondo oscuro detrás del modal */
+.log-delete-dialog::backdrop {
+
+    background: var(--color-overlay);
+}
+
+/* Título del modal */
+.log-delete-dialog h2 {
+
+    margin: 0 0 12px;
+
+    font-size: 1.2rem;
+}
+
+/* Párrafos del modal */
+.log-delete-dialog p {
+
+    margin: 0 0 12px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Distribuye uniformemente los botones */
+.log-delete-dialog .button > button {
+
+    flex: 1 1 140px;
+}
+
+/* Mensaje de error */
+#deleteLogError {
+
+    color: var(--color-danger);
+}
+
+
+/* ==========================================================
+   13. RESPONSIVE PARA MÓVILES
+   ========================================================== */
+
+@media (max-width: 767px) {
+
+    /* El modal aparece desde la parte inferior */
+    .log-delete-dialog {
+
+        position: fixed;
+
+        inset: auto 0 0;
+
+        width: 100%;
+        max-width: 100%;
+
+        max-height: 92dvh;
+
+        margin: 0;
+
+        /* Redondea únicamente las esquinas superiores */
+        border-radius:
+            var(--radius-card)
+            var(--radius-card)
+            0 0;
+
+        /* Respeta el espacio inferior de los dispositivos */
+        padding-bottom: max(
+            var(--card-padding),
+            env(safe-area-inset-bottom, 0px)
+        );
+    }
+}
+
+
+/* Botones apilados verticalmente en pantallas estrechas */
+@media (max-width: 480px) {
+
+    .log-delete-dialog .button > button {
+
+        width: 100%;
+
+        flex-basis: 100%;
+    }
+}
+
+/* ==========================================================
+   BOTÓN DE ELIMINACIÓN DENTRO DE LA FILA
+   ========================================================== */
+
+/* Organiza la fecha y el icono horizontalmente */
+.log-date-cell {
+
+    display: flex;
+
+    /* Centra verticalmente ambos elementos */
+    align-items: center;
+
+    /* Sitúa la fecha a la izquierda y el icono a la derecha */
+    justify-content: space-between;
+
+    /* Separación entre la fecha y la papelera */
+    gap: 8px;
+}
+
+/* Reserva un espacio para el icono en todas las filas */
+.log-row-action-slot {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    /* Evita que cambie el ancho de la columna */
+    flex: 0 0 var(--control-height);
+
+    /* Evita que la fila cambie de altura al seleccionarla */
+    min-height: var(--control-height);
+}
+
+/* Apariencia del botón de papelera */
+#deleteLogBtn {
+
+    /* Centra el icono dentro del botón */
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    /* Tamaño adecuado para pantallas táctiles */
+    width: var(--control-height);
+
+    height: var(--control-height);
+
+    /* Elimina el espacio interno innecesario */
+    padding: 0;
+
+    /* Mantiene visible el fondo esmeralda de la fila */
+    background: transparent;
+
+    /* Rojo semántico para acciones destructivas */
+    color: var(--color-danger);
+
+    /* Borde del mismo color que el icono */
+    border: 1px solid var(--color-danger);
+
+    /* Redondeo acorde con nuestros demás botones */
+    border-radius: var(--radius-control);
+
+    cursor: pointer;
+
+    /* Transiciones suaves */
+    transition:
+        background-color var(--motion),
+        color var(--motion),
+        border-color var(--motion);
+}
+
+/* Tamaño del icono de papelera */
+#deleteLogBtn i {
+
+    font-size: 1.1rem;
+
+    line-height: 1;
+}
+
+/* Oculta completamente el botón cuando no existe selección */
+#deleteLogBtn[hidden] {
+
+    display: none;
+}
+
+/* Botón temporalmente deshabilitado durante la eliminación */
+#deleteLogBtn:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+/* Efecto al pasar el cursor por encima del icono */
+@media (hover: hover) {
+
+    #deleteLogBtn:not(:disabled):hover {
+
+        /* Rellena el botón de rojo */
+        background: var(--color-danger);
+
+        /* Aplica un color de contraste al icono */
+        color: var(--color-on-danger);
+    }
+}

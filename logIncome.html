@@ -1,129 +1,373 @@
 <!DOCTYPE html>
 <html lang="es">
-<head> 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Log Income</title>
-  <link rel="stylesheet" href="./css/logIncome.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-</head> 
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Permite adaptar la página a dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log Income</title>
+
+    <!-- Archivo CSS principal -->
+    <link rel="stylesheet" href="./css/logIncome.css">
+
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Fuente Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
 <body>
-  <!-- Confirm Modal -->
-  <div id="confirmModal" class="modal">
-    <div class="modal-content">
-      <p>Do you want to log income?</p>
-      <button id="confirmChangesBtn">Confirm</button>
-      <button id="cancelChangesBtn">Cancel</button>
-    </div>
-  </div> 
 
-  <!-- Success Modal -->
-  <div id="successModal" class="modal">
-    <div class="modal-content">
-      <p>The income was registered successfully!</p>
-      <button id="successOkBtn">Confirm</button>
-    </div>
-  </div>
+    <!-- ========================================= -->
+    <!-- MODAL: CONFIRMAR REGISTRO DE INGRESO        -->
+    <!-- ========================================= -->
 
-  <div class="top-bar">
-    <img src="icons/backArrow.png" alt="Back" class="backArrow" onclick="history.back()">
-    <a href="./home.html" class="home-icon"><i class="bi bi-house-fill"></i></a>
-  </div>
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
 
-  <div class="contenedor-padre"> 
-    <div class="contenedor"> 
-      <div class="username" dir="auto">
-        <div class="profile-image-preview" id="baseProfileImagePreview">
-          <i class="bi bi-person" id="baseProfileIcon"></i>
-          <img id="baseProfileImage" alt="Profile image" loading="eager" decoding="async">
+            <p>Do you want to log income?</p>
+
+            <button type="button" id="confirmChangesBtn">
+                Confirm
+            </button>
+
+            <button type="button" id="cancelChangesBtn">
+                Cancel
+            </button>
+
         </div>
-        <div class="profile-info">
-          <h1 id="displayName">Usuario</h1>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL: INGRESO REGISTRADO CORRECTAMENTE    -->
+    <!-- ========================================= -->
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+
+            <p>The income was registered successfully!</p>
+
+            <button type="button" id="successOkBtn">
+                Confirm
+            </button>
+
         </div>
-      </div>
+    </div>
 
-      <!-- Botones de vista -->
-      <div class="log-button"> 
-        <input type="button" value="Log Income" id="logDetails">
-        <input type="button" value="History" id="history"> 
-      </div> 
+    <!-- ========================================= -->
+    <!-- NUEVO MODAL: CONFIRMAR ELIMINACIÓN          -->
+    <!-- ========================================= -->
 
-      <!-- Formulario Log Income -->
-      <div class="log-form">
-        <form class="log-details">
-          <div class="group"> 
-            <label for="income">Income Type:</label> 
-            <div class="split-select">
-              <select id="income" name="income"></select>
-            </div> 
-          </div>
+    <dialog id="deleteConfirmModal"
+            class="log-delete-dialog"
+            aria-labelledby="deleteLogTitle"
+            aria-describedby="deleteLogDescription">
 
-          <div class="group"> 
-            <label for="amount">Amount:</label> 
-            <div class="info-box">
-              <input type="number" id="amount" name="amount" readonly required>
-            </div>
-          </div> 
+        <h2 id="deleteLogTitle">Delete Log?</h2>
 
-          <div class="group"> 
-            <label for="date">Date:</label> 
-            <div class="info-box">
-              <input type="date" id="date" name="date" required>
-            </div>
-          </div>
-        </form> 
+        <p id="deleteLogDescription">
+            Are you sure you want to delete this payment?
+        </p>
+
+        <!-- JS muestra aquí los datos del pago seleccionado -->
+        <p id="deleteLogDetails"></p>
+
+        <!-- JS muestra aquí los posibles errores -->
+        <p id="deleteLogError" role="alert" hidden></p>
 
         <div class="button">
-          <input type="submit" id="save-btn" value="Save"> 
-          <input type="button" id="cancel-btn" value="Cancel" onclick="location.href='./income.html'">
+
+            <button type="button"
+                    id="cancelDeleteLogBtn"
+                    autofocus>
+                Cancel
+            </button>
+
+            <button type="button"
+                    id="confirmDeleteLogBtn">
+                Delete
+            </button>
+
         </div>
-      </div>
 
-      <!-- Tabla de Historial -->
-      <div class="history-table" style="display: none;">
-        <div class="history-button">
-          <input type="button" value="Log Income" id="logDetailsSelect">
-          <input type="button" value="History" id="historyTableSelect">
-        </div>
+    </dialog>
 
-        <table class="history-details">
-          <thead>
-            <tr>
-              <th>Income</th>
-              <th>Amount</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="historyBody"></tbody>
-        </table>
+    <!-- ========================================= -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR              -->
+    <!-- ========================================= -->
 
-        <!-- Filtros debajo de la tabla -->
-        <div class="menu-list">
-          <label for="filterIncome">Income:</label><br>
-          <div class="split-select">
-            <select id="filterIncome" name="filterIncome">
-              <option value="">-- All --</option>
-            </select>
-          </div>
+    <div class="top-bar">
 
-          <label for="filterDate">Date:</label><br>
-          <div class="split-select">
-            <select id="filterDate" name="filterDate">
-              <option value="">-- All --</option>
-            </select>
-          </div>
+        <!-- navigation.js sustituye la imagen por el icono -->
+        <img src="icons/backArrow.png"
+             alt="Back"
+             class="backArrow"
+             onclick="history.back()">
 
-          <input type="submit" value="Search" id="search-btn">
-        </div>
-      </div>
+        <a href="./home.html"
+           class="home-icon"
+           aria-label="Home">
+
+            <i class="bi bi-house-fill"></i>
+
+        </a>
+
     </div>
-  </div>
-    
-  <script src="js/config.js"></script>
-  <script src="js/logIncome.js"></script>
-  <script src="js/navigation.js"></script>
+
+    <!-- ========================================= -->
+    <!-- CONTENEDOR PRINCIPAL                      -->
+    <!-- ========================================= -->
+
+    <div class="contenedor-padre">
+
+        <div class="contenedor">
+
+            <!-- Perfil del usuario -->
+            <div class="username" dir="auto">
+
+                <div class="profile-image-preview"
+                     id="baseProfileImagePreview">
+
+                    <!-- Icono predeterminado del perfil -->
+                    <i class="bi bi-person"
+                       id="baseProfileIcon"></i>
+
+                    <!-- Imagen del perfil cargada mediante JS -->
+                    <img id="baseProfileImage"
+                         alt="Profile image"
+                         loading="eager"
+                         decoding="async">
+
+                </div>
+
+                <div class="profile-info">
+                    <h1 id="displayName">Usuario</h1>
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- PESTAÑAS DE NAVEGACIÓN                 -->
+            <!-- ===================================== -->
+
+            <div class="log-button">
+
+                <input type="button"
+                       value="Log Income"
+                       id="logDetails">
+
+                <input type="button"
+                       value="History"
+                       id="history">
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- FORMULARIO PARA REGISTRAR INGRESOS    -->
+            <!-- ===================================== -->
+
+            <div class="log-form">
+
+                <form class="log-details" id="incomeLogForm">
+
+                    <!-- Selección del ingreso fijo -->
+                    <div class="group">
+
+                        <label for="income">Income Type:</label>
+
+                        <div class="split-select">
+                            <select id="income"
+                                    name="income"
+                                    required>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Cantidad del ingreso -->
+                    <div class="group">
+
+                        <label for="amount">Amount:</label>
+
+                        <div class="info-box">
+                            <input type="number"
+                                   id="amount"
+                                   name="amount"
+                                   readonly
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- Fecha en la que se recibió el pago -->
+                    <div class="group">
+
+                        <label for="date">Date:</label>
+
+                        <div class="info-box">
+                            <input type="date"
+                                   id="date"
+                                   name="date"
+                                   required>
+                        </div>
+
+                    </div>
+
+                </form>
+
+                <!-- Botones del formulario -->
+                <div class="button">
+
+                    <!-- form vincula el botón con incomeLogForm -->
+                    <input type="submit"
+                           id="save-btn"
+                           value="Save"
+                           form="incomeLogForm">
+
+                    <input type="button"
+                           id="cancel-btn"
+                           value="Cancel"
+                           onclick="location.href='./income.html'">
+
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- HISTORIAL DE INGRESOS                 -->
+            <!-- ===================================== -->
+
+            <!-- Oculto inicialmente; JS controla su visibilidad -->
+            <div class="history-table" style="display: none;">
+
+                <!-- Pestañas del historial -->
+                <div class="history-button">
+
+                    <input type="button"
+                           value="Log Income"
+                           id="logDetailsSelect">
+
+                    <input type="button"
+                           value="History"
+                           id="historyTableSelect">
+
+                </div>
+
+                <!-- Contenedor para el desplazamiento horizontal -->
+                <div class="log-history-scroll">
+
+                    <table class="history-details">
+
+                        <!-- Encabezados -->
+                        <thead>
+                            <tr>
+                                <th scope="col">Income</th>
+                                <th scope="col">Amount</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+
+                        <!-- JavaScript genera todas las filas -->
+                        <tbody id="historyBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- ================================= -->
+                <!-- SELECCIÓN Y ELIMINACIÓN           -->
+                <!-- ================================= -->
+
+                <!-- Mensaje dinámico sobre la selección -->
+                <p id="logSelectionMessage"
+                   role="status"
+                   aria-live="polite">
+                    Select a record
+                </p>
+<!-- Contenedor donde permanece el botón cuando no hay selección -->
+<div id="deleteLogParking" hidden>
+
+    <!-- Conservamos el ID para reutilizar la lógica de JavaScript -->
+    <button type="button"
+            id="deleteLogBtn"
+            aria-label="Delete Log"
+            title="Delete Log"
+            disabled
+            hidden>
+
+        <!-- Icono de papelera de Bootstrap Icons -->
+        <i class="bi bi-trash3" aria-hidden="true"></i>
+
+    </button>
+
+</div>
+
+                <!-- ================================= -->
+                <!-- FILTROS DEL HISTORIAL             -->
+                <!-- ================================= -->
+
+                <div class="menu-list">
+
+                    <!-- Filtrar por ingreso -->
+                    <label for="filterIncome">Income:</label>
+
+                    <div class="split-select">
+
+                        <select id="filterIncome"
+                                name="filterIncome">
+
+                            <option value="">-- All --</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Filtrar por fecha -->
+                    <label for="filterDate">Date:</label>
+
+                    <div class="split-select">
+
+                        <select id="filterDate"
+                                name="filterDate">
+
+                            <option value="">-- All --</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Aplica los filtros seleccionados -->
+                    <input type="button"
+                           value="Search"
+                           id="search-btn">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- ARCHIVOS JAVASCRIPT                       -->
+    <!-- ========================================= -->
+
+    <!-- Configuración de la URL de la API -->
+    <script src="js/config.js"></script>
+
+    <!-- Comportamiento compartido del historial -->
+<script src="js/components/logHistory.js"></script>
+
+    <!-- Funcionalidad de registro, historial y eliminación -->
+    <script src="js/logIncome.js"></script>
+
+    <!-- Gestión de los iconos de navegación -->
+    <script src="js/navigation.js"></script>
+
 </body>
 </html>
