@@ -165,37 +165,72 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // 7) Render de tablas
+
+  // Configuración específica de Fixed expenses: no repetimos la selección ni el modal.
+  const fixedActions = window.createWalletTable({
+    key: "fixedExpense",
+    selector: ".fixed-table",
+    title: "Fixed expenses",
+    columns: ["name", "quantity", "period"],
+    editUrl: item => "newExpense.html?id=" + encodeURIComponent(item.id),
+    describeRecord: item => `${item.name} — ${item.quantity}`,
+    warning: "Deleting this fixed record may also affect its associated payments. This action cannot be undone.",
+    // Hasta definir el endpoint, esta función muestra un aviso y NO borra datos.
+    deleteRecord: item => window.deleteWalletRecord("fixedExpense", item, authFetch),
+    onDeleted: item => {
+      // Solo se ejecuta después de DELETE real (HTTP 204).
+      allFijos = allFijos.filter(record => String(record.id) !== String(item.id));
+      const nameFilter = document.getElementById("fixFilter1");
+      const secondFilter = document.getElementById("fixFilter2");
+      const previousName = nameFilter.value;
+      const previousSecond = secondFilter.value;
+      fillFiltersFix(allFijos);
+      nameFilter.value = [...nameFilter.options].some(o => o.value === previousName) ? previousName : "";
+      secondFilter.value = [...secondFilter.options].some(o => o.value === previousSecond) ? previousSecond : "";
+      renderFix(allFijos.filter(record =>
+        (!nameFilter.value || String(record.name) === nameFilter.value) &&
+        (!secondFilter.value || String(record.period) === secondFilter.value)
+      ));
+    }
+  });
+
+  // Configuración específica de Variable expenses: no repetimos la selección ni el modal.
+  const otherActions = window.createWalletTable({
+    key: "variableExpense",
+    selector: ".supp-table",
+    title: "Variable expenses",
+    columns: ["name", "quantity", "date"],
+    editUrl: item => "newExtraExp.html?id=" + encodeURIComponent(item.id),
+    describeRecord: item => `${item.name} — ${item.quantity}`,
+    
+    // Hasta definir el endpoint, esta función muestra un aviso y NO borra datos.
+    deleteRecord: item => window.deleteWalletRecord("variableExpense", item, authFetch),
+    onDeleted: item => {
+      // Solo se ejecuta después de DELETE real (HTTP 204).
+      allVars = allVars.filter(record => String(record.id) !== String(item.id));
+      const nameFilter = document.getElementById("varFilter1");
+      const secondFilter = document.getElementById("varFilter2");
+      const previousName = nameFilter.value;
+      const previousSecond = secondFilter.value;
+      fillFiltersVar(allVars);
+      nameFilter.value = [...nameFilter.options].some(o => o.value === previousName) ? previousName : "";
+      secondFilter.value = [...secondFilter.options].some(o => o.value === previousSecond) ? previousSecond : "";
+      renderVar(allVars.filter(record =>
+        (!nameFilter.value || String(record.name) === nameFilter.value) &&
+        (!secondFilter.value || String(record.date) === secondFilter.value)
+      ));
+    }
+  });
+
+  // Las filas se generan mediante el componente común (texto seguro, clic y teclado).
   function renderFix(data) {
-    const tbody = document.querySelector(".fixed-table tbody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    data.forEach((item) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${item.name ?? ""}</td><td>${item.quantity ?? 0}</td><td>${item.period ?? ""}</td>`;
-      tr.style.cursor = "pointer";
-      tr.addEventListener("click", () => {
-        window.location.href = `newExpense.html?id=${item.id}`;
-      });
-      tbody.appendChild(tr);
-    });
+    fixedActions.render(data);
   }
 
   function renderVar(data) {
-    const tbody = document.querySelector(".supp-table tbody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    data.forEach((item) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${item.name ?? ""}</td><td>${item.quantity ?? 0}</td><td>${item.date ?? ""}</td>`;
-      tr.style.cursor = "pointer";
-      tr.addEventListener("click", () => {
-        window.location.href = `newExtraExp.html?id=${item.id}`;
-      });
-      tbody.appendChild(tr);
-    });
+    otherActions.render(data);
   }
 
-  // 8) Filtros
   function fillFiltersFix(data) {
     const f1 = document.getElementById("fixFilter1");
     const f2 = document.getElementById("fixFilter2");
@@ -253,6 +288,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // 10) Cambio de pestaña (expuesto en window como antes)
   window.switchTab = (tab) => {
+    // No cambiar de pestaña con un DELETE en curso.
+    if (fixedActions.isDeleting() || otherActions.isDeleting()) return;
+    fixedActions.clearSelection();
+    otherActions.clearSelection();
     currentTab = tab;
     const fixView = document.getElementById("fixView");
     const varView = document.getElementById("varView");

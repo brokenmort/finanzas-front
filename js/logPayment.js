@@ -31,10 +31,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const amountInput = document.getElementById("amount");
   const dateInput = document.getElementById("date");
 
-  const historyBody = document.querySelector(".history-details tbody");
+  const historyBody = document.getElementById("historyBody");
 
   const filterExpense = document.getElementById("exp");
-  const filterDate = document.querySelector('.menu-list select[name="date"]');
+  const filterDate = document.getElementById("filterDate");
 
   const logButton = document.querySelector(".log-button");
   const logForm = document.querySelector(".log-form");
@@ -165,7 +165,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const res = await authFetch(`${API_BASE}/api/EgresosFijos/`);
 
     if (res.ok) {
-      egresosFijos = await res.json();
+      const payload = await res.json();
+      egresosFijos = Array.isArray(payload) ? payload : (payload.results || []);
 
       if (expenseSelect) {
         expenseSelect.innerHTML =
@@ -212,37 +213,79 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =========================
   saveBtn.onclick = (e) => {
     e.preventDefault();
+    // Validamos antes de abrir el diálogo de registro.
+    if (!expenseSelect.value || !amountInput.value || !dateInput.value) {
+      alert("Complete all fields");
+      return;
+    }
     confirmModal.style.display = "flex";
   };
 
-  confirmChangesBtn.onclick = async () => {
+// Se ejecuta al confirmar el registro del pago.
+confirmChangesBtn.onclick = async () => {
+
+    // Obtiene el ID del gasto fijo seleccionado.
     const expenseId = expenseSelect.value;
 
+    // Comprueba que se haya seleccionado un gasto.
     if (!expenseId) {
-      alert("Select expense");
-      return;
+        alert("Select expense");
+        return;
     }
 
     try {
-      const body = JSON.stringify({
-        amount: amountInput.value,
-        date: dateInput.value,
-      });
 
-      const res = await authFetch(
-        `${API_BASE}/api/EgresosFijos/${expenseId}/pagos/`,
-        { method: "POST", body }
-      );
+        // Construye la dirección del endpoint.
+        const url =
+            `${API_BASE}/api/EgresosFijos/${expenseId}/pagos/`;
 
-      if (!res.ok) throw new Error();
+        // Recopila los datos del formulario.
+        const body = JSON.stringify({
+            amount: amountInput.value,
+            date: dateInput.value
+        });
 
-      confirmModal.style.display = "none";
-      successModal.style.display = "flex";
-    } catch {
-      confirmModal.style.display = "none";
-      alert("Error saving payment");
+        // Muestra en consola la URL y los datos enviados.
+        console.log("Endpoint:", url);
+        console.log("Request body:", body);
+
+        // Envía la petición POST a Django.
+        const res = await authFetch(url, {
+            method: "POST",
+            body
+        });
+
+        // Muestra el código de respuesta HTTP.
+        console.log("HTTP status:", res.status);
+
+        // Si la petición falla, obtiene el mensaje de la API.
+        if (!res.ok) {
+
+            const errorDetails = await res.text();
+
+            throw new Error(
+                `HTTP ${res.status}: ${errorDetails}`
+            );
+        }
+
+        // Si el registro fue exitoso, cierra la confirmación.
+        confirmModal.style.display = "none";
+
+        // Muestra el modal de éxito.
+        successModal.style.display = "flex";
+
+    } catch (error) {
+
+        // Cierra el modal de confirmación.
+        confirmModal.style.display = "none";
+
+        // Muestra el error completo en la consola.
+        console.error("Error saving payment:", error);
+
+        // Muestra el motivo del error al usuario.
+        alert("Error saving payment:\n" + error.message);
     }
-  };
+};
 
   cancelChangesBtn.onclick =
     () => (confirmModal.style.display = "none");
@@ -254,6 +297,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // VIEW SWITCH
   // =========================
   historyBtn.onclick = () => {
+    if (paymentsTable.isDeleting() || loadingHistory) return;
     historyTable.style.display = "block";
     logForm.style.display = "none";
     logButton.style.display = "none";
@@ -263,6 +307,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   logDetailsBtn.onclick =
     logDetailsSelect.onclick =
     () => {
+      if (paymentsTable.isDeleting() || loadingHistory) return;
+      paymentsTable.clearSelection();
       logForm.style.display = "block";
       historyTable.style.display = "none";
       logButton.style.display = "flex";
@@ -271,79 +317,103 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =========================
   // HISTORY
   // =========================
+  // Cada pago necesita dos identificadores: el del gasto y el del log.
   let allPagos = [];
+  let loadingHistory = false;
+
+  // Reutiliza los controles compartidos, como en Log Income.
+  const paymentsTable = window.createWalletTable({
+    key: "paymentLog",
+    selector: ".history-details",
+    title: "Payment history",
+    columns: ["name", "amount", "date"],
+    canDelete: pago => window.isWalletRecordId(pago.expenseId) &&
+                        window.isWalletRecordId(pago.id),
+    describeRecord: pago => `${pago.name} — ${pago.amount} — ${pago.date}`,
+    // La ruta DELETE aún no existe: la petición se mantiene bloqueada.
+    deleteRecord: pago => window.deleteWalletRecord("paymentLog", pago, authFetch),
+    onDeleted: pago => {
+      // Elimina solo el pago exacto, no el gasto fijo ni sus otros pagos.
+      allPagos = allPagos.filter(item =>
+        !(String(item.id) === String(pago.id) &&
+          String(item.expenseId) === String(pago.expenseId))
+      );
+      populateDates();
+      renderFilteredHistory();
+    },
+    onBusyChange: busy => {
+      searchBtn.disabled = busy || loadingHistory;
+      logDetailsSelect.disabled = busy || loadingHistory;
+    }
+  });
+
+  // Vuelve a crear las opciones sin duplicar fechas ni perder el filtro.
+  function populateDates() {
+    const previous = filterDate.value;
+    const dates = [...new Set(allPagos.map(p => p.date).filter(Boolean))].sort();
+    filterDate.replaceChildren(new Option("-- All --", ""));
+    dates.forEach(value => filterDate.add(new Option(value, value)));
+    filterDate.value = dates.includes(previous) ? previous : "";
+  }
 
   async function loadHistory() {
-    if (!historyBody) return;
-
-    historyBody.innerHTML = "";
-    allPagos = [];
-    const datesSet = new Set();
-
-    for (const e of egresosFijos) {
-      try {
+    if (!historyBody || loadingHistory || paymentsTable.isDeleting()) return;
+    loadingHistory = true;
+    paymentsTable.setLoading(true);
+    searchBtn.disabled = true;
+    logDetailsSelect.disabled = true;
+    paymentsTable.showTableMessage("Loading payments...");
+    const records = [];
+    try {
+      // Consultamos los pagos de cada gasto fijo.
+      for (const expense of egresosFijos) {
         const res = await authFetch(
-          `${API_BASE}/api/EgresosFijos/${e.id}/pagos/`
+          `${API_BASE}/api/EgresosFijos/${encodeURIComponent(expense.id)}/pagos/`
         );
-
-        if (res.ok) {
-          const pagos = await res.json();
-
-          pagos.forEach((p) => {
-            allPagos.push({
-              name: e.name,
-              amount: p.amount,
-              date: p.date,
-            });
-            datesSet.add(p.date);
-          });
-        }
-      } catch {}
+        if (!res.ok) throw new Error("Unable to load payments. HTTP " + res.status);
+        const payload = await res.json();
+        const rows = Array.isArray(payload) ? payload : payload.results;
+        if (!Array.isArray(rows)) throw new Error("Invalid API response");
+        rows.forEach(pago => records.push({
+          expenseId: expense.id,   // Identifica el gasto fijo.
+          id: pago.id,             // Identifica el registro que se puede borrar.
+          name: expense.name,
+          amount: pago.amount,
+          date: pago.date
+        }));
+      }
+      allPagos = records;
+      populateDates();
+    } catch (error) {
+      allPagos = [];
+      paymentsTable.showTableMessage("Unable to load payment history.");
+      console.error(error);
+      return;
+    } finally {
+      loadingHistory = false;
+      paymentsTable.setLoading(false);
+      searchBtn.disabled = false;
+      logDetailsSelect.disabled = false;
     }
-
-    if (filterDate) {
-      filterDate.innerHTML =
-        '<option value="">-- All --</option>';
-
-      [...datesSet].sort().forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = d;
-        filterDate.appendChild(opt);
-      });
-    }
-
-    renderHistory(allPagos);
+    renderFilteredHistory();
   }
 
   function renderHistory(data) {
-    historyBody.innerHTML = "";
-
-    data.forEach((p) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${p.name}</td>
-        <td>${p.amount}</td>
-        <td>${p.date}</td>
-      `;
-      historyBody.appendChild(tr);
-    });
+    // El componente crea las filas y gestiona la selección.
+    paymentsTable.render(data);
   }
 
-  // =========================
-  // FILTERS
-  // =========================
+  function renderFilteredHistory() {
+    const name = filterExpense.value;
+    const date = filterDate.value;
+    renderHistory(allPagos.filter(pago =>
+      (!name || pago.name === name) && (!date || pago.date === date)
+    ));
+  }
+
+  // Buscar no modifica los datos originales; solo filtra lo visible.
   searchBtn.addEventListener("click", () => {
-    const fName = filterExpense?.value || "";
-    const fDate = filterDate?.value || "";
-
-    const filtered = allPagos.filter(
-      (p) =>
-        (fName === "" || p.name === fName) &&
-        (fDate === "" || p.date === fDate)
-    );
-
-    renderHistory(filtered);
+    if (!loadingHistory && !paymentsTable.isDeleting()) renderFilteredHistory();
   });
 
   console.info("[logPayment] API_BASE:", API_BASE);

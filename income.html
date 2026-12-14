@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ingresos</title>
     <link rel="stylesheet" href="css/income.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Estilos compartidos para seleccionar filas y mostrar acciones. -->
+  <link rel="stylesheet" href="css/components/table-actions.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sofia&family=Trocchi&display=swap" rel="stylesheet">
@@ -31,11 +33,11 @@
             <!-- Fixed income table -->
             <div id="fixView" class="tab-view">
               <div class="table-wrap">
-                <table class="fixed-table">
-                  <div class="tabs">
+                <div class="tabs">
                     <input type="button" value="Fixed Income" id="fixIncm">
                     <input type="button" value="Supplemental Income" id="suppIncm" onclick="switchTab('supp')">
                   </div>
+                <table class="fixed-table">
                   <thead>
                     <tr>
                       <th>Name</th>
@@ -49,13 +51,13 @@
                 
                 <!-- Filtros FIX -->
                 <div class="menu-list">
-                  <label for="fixFilter1" id="fixFilter1-label">Name:</label></br>
+                  <label for="fixFilter1" id="fixFilter1-label">Name:</label><br>
                   <div class="split-select">
                     <select id="fixFilter1" name="fixFilter1">
                         <option value="">-- All --</option>
                     </select>
                   </div>
-                  <label for="fixFilter2" id="fixFilter2-label">Period:</label></br>
+                  <label for="fixFilter2" id="fixFilter2-label">Period:</label><br>
                   <div class="split-select">
                     <select id="fixFilter2" name="fixFilter2">
                         <option value="">-- All --</option>
@@ -74,12 +76,12 @@
             <!-- Supplemental income table -->
             <div id="suppView" class="tab-view" style="display: none;">
               <div class="table-wrap">
-                <table class="supp-table">
-                  <div class="tabs">
+                <div class="tabs">
                     <input type="button" value="Fixed Income" id="fixIncmSelect" onclick="switchTab('fix')">
                     <input type="button" value="Supplemental Income" id="suppIncmSelect">
                      <div id="mes-actual"></div>
                   </div>
+                <table class="supp-table">
                   <thead>
                     <tr>
                       <th>Income</th>
@@ -92,13 +94,13 @@
                 
                 <!-- Filtros SUPP -->
                 <div class="menu-list">
-                  <label for="suppFilter1" id="suppFilter1-label">Income:</label></br>
+                  <label for="suppFilter1" id="suppFilter1-label">Income:</label><br>
                   <div class="split-select">
                     <select id="suppFilter1" name="suppFilter1">
                         <option value="">-- All --</option>
                     </select>
                   </div>
-                  <label for="suppFilter2" id="suppFilter2-label">Date:</label></br>
+                  <label for="suppFilter2" id="suppFilter2-label">Date:</label><br>
                   <div class="split-select">
                     <select id="suppFilter2" name="suppFilter2">
                         <option value="">-- All --</option>
@@ -117,6 +119,9 @@
     </div>     
     
     <script src="js/config.js"></script>
+    <!-- Cargar primero el componente original y después su adaptador. -->
+    <script src="js/components/logHistory.js"></script>
+    <script src="js/components/tableActions.js"></script>
     <script src="js/income.js"></script>
     <script src="js/navigation.js"></script>
 </body>

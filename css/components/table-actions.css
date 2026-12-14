@@ -1,0 +1,212 @@
+/* COMPONENTE DE TABLAS SELECCIONABLES
+   Se carga después del CSS de cada página. Usa las variables existentes
+   del tema y colores semánticos; no modifica logIncome ni las tablas ajenas. */
+
+/* Solo el contenedor de la tabla tiene desplazamiento horizontal. */
+.wallet-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+/* Mantiene todas las columnas incluso en móviles. */
+.wallet-table-scroll > table.wallet-action-table {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+/* La cabecera y las celdas de las esquinas respetan el radio. */
+table.wallet-action-table thead tr:first-child th:first-child { border-top-left-radius: 11px; }
+table.wallet-action-table thead tr:first-child th:last-child { border-top-right-radius: 11px; }
+table.wallet-action-table tbody tr:last-child td:first-child { border-bottom-left-radius: 11px; }
+table.wallet-action-table tbody tr:last-child td:last-child { border-bottom-right-radius: 11px; }
+
+/* Aplicamos el color a cada celda porque puede tener un fondo propio. */
+table.wallet-action-table tbody tr.log-selectable > td {
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color var(--motion, 160ms ease),
+                color var(--motion, 160ms ease);
+}
+
+/* El nombre de la fila sigue siendo seleccionable con teclado. */
+table.wallet-action-table .log-row-select {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+}
+
+/* Hover únicamente cuando el dispositivo tiene puntero y lo soporta. */
+@media (hover: hover) and (pointer: fine) {
+    table.wallet-action-table tbody tr.log-selectable:hover > td {
+        background: var(--color-accent-soft);
+        color: var(--color-accent);
+    }
+}
+
+/* La selección se conserva tanto con clic como en pantallas táctiles. */
+table.wallet-action-table tbody tr.log-selectable.is-selected > td {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+}
+table.wallet-action-table tbody tr.log-selectable.is-selected > td:first-child {
+    box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+/* Última celda: valor a la izquierda y acciones al extremo derecho. */
+table.wallet-action-table .log-date-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Reservamos el ancho del icono antes de seleccionar para evitar saltos. */
+table.wallet-action-table .log-row-action-slot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 44px;
+    min-height: 44px;
+    flex: 0 0 44px;
+    gap: 4px;
+}
+
+/* En las tablas editables dejamos espacio también para el lápiz. */
+table.wallet-action-table .log-row-action-slot.wallet-has-edit {
+    min-width: 92px;
+    flex-basis: 92px;
+}
+
+/* Estilo de botones de icono: fondo transparente y bordes delineados. */
+table.wallet-action-table .log-row-action-slot .wallet-trash-button,
+table.wallet-action-table .log-row-action-slot .wallet-edit-button {
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-control, 10px);
+    cursor: pointer;
+    font-size: 1.05rem;
+}
+
+/* Papelera roja, NO rellena; lápiz esmeralda. */
+table.wallet-action-table .log-row-action-slot .wallet-trash-button {
+    color: var(--color-danger, #fb7185);
+    background: transparent;
+}
+table.wallet-action-table .log-row-action-slot .wallet-edit-button {
+    color: var(--color-accent);
+    background: transparent;
+}
+table.wallet-action-table .log-row-action-slot button i { color: inherit; }
+
+@media (hover: hover) and (pointer: fine) {
+    table.wallet-action-table .log-row-action-slot .wallet-trash-button:hover {
+        color: var(--color-danger-hover, #fda4af);
+        background: transparent;
+    }
+    table.wallet-action-table .log-row-action-slot .wallet-edit-button:hover {
+        color: var(--color-accent-hover);
+        background: transparent;
+    }
+}
+
+/* Los botones ocultos no deben aparecer por display:inline-flex. */
+.wallet-trash-button[hidden], .wallet-delete-error[hidden] { display: none !important; }
+.wallet-action-table button:focus-visible, .wallet-delete-dialog button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+.wallet-action-table button:disabled, .wallet-delete-dialog button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* Mensajes de selección y aviso de que la API aún no está conectada. */
+.wallet-selection-message, .wallet-api-notice {
+    margin: 10px 0 16px;
+    min-height: 1.4em;
+    color: var(--color-muted);
+    text-align: center;
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+}
+
+/* Diálogo común. Solo se aplica a los nuevos diálogos. */
+dialog.wallet-delete-dialog {
+    box-sizing: border-box;
+    width: min(480px, calc(100% - 32px));
+    max-width: 100%;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: var(--card-padding, 24px);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card, 18px);
+    box-shadow: var(--shadow-card);
+    overflow: auto;
+}
+dialog.wallet-delete-dialog::backdrop { background: var(--color-overlay, rgb(0 0 0 / 70%)); }
+dialog.wallet-delete-dialog h2 { margin: 0 0 12px; font-size: 1.2rem; }
+dialog.wallet-delete-dialog p { margin: 0 0 12px; overflow-wrap: anywhere; }
+dialog.wallet-delete-dialog .wallet-delete-error { color: var(--color-danger); }
+dialog.wallet-delete-dialog .wallet-dialog-buttons > button {
+    flex: 1 1 140px;
+    padding: 10px 16px;
+    min-height: 44px;
+    font: inherit;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-control, 10px);
+    cursor: pointer;
+}
+dialog.wallet-delete-dialog .wallet-confirm-delete {
+    background: var(--color-danger);
+    color: var(--color-on-danger);
+    border-color: var(--color-danger);
+}
+dialog.wallet-delete-dialog .wallet-cancel-delete {
+    background: var(--color-input);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+/* En el móvil abrimos el cuadro desde abajo, tipo tarjeta. */
+@media (max-width: 767px) {
+    dialog.wallet-delete-dialog {
+        position: fixed;
+        inset: auto 0 0;
+        width: 100%;
+        max-height: 92dvh;
+        margin: 0;
+        border-radius: var(--radius-card, 18px) var(--radius-card, 18px) 0 0;
+        padding-bottom: max(var(--card-padding, 24px), env(safe-area-inset-bottom, 0px));
+    }
+}
+@media (max-width: 480px) {
+    dialog.wallet-delete-dialog .wallet-dialog-buttons > button { flex-basis: 100%; }
+}

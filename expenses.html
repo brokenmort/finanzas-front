@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gastos</title>
   <link rel="stylesheet" href="css/expenses.css" />
+  <!-- Estilos compartidos para seleccionar filas y mostrar acciones. -->
+  <link rel="stylesheet" href="css/components/table-actions.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,11 +34,11 @@
       <!-- Gastos fijos -->
       <div id="fixView" class="tab-view">
         <div class="table-wrap">
-          <table class="fixed-table">
-            <div class="tabs">
+          <div class="tabs">
               <input type="button" value="Fixed Expenses" id="fixExp">
               <input type="button" value="Variable Expenses" id="varExp" onclick="switchTab('var')">
             </div>
+                <table class="fixed-table">
             <thead>
               <tr>
                 <th>Expense</th>
@@ -48,13 +50,13 @@
           </table>
 
           <div class="menu-list">
-            <label for="fixFilter1">Expense:</label></br>
+            <label for="fixFilter1">Expense:</label><br>
             <div class="split-select">
               <select id="fixFilter1" name="fixFilter1">
                 <option value="">-- All --</option>
               </select>
             </div>
-            <label for="fixFilter2">Periodicity:</label></br>
+            <label for="fixFilter2">Periodicity:</label><br>
             <div class="split-select">
               <select id="fixFilter2" name="fixFilter2">
                 <option value="">-- All --</option>
@@ -73,11 +75,11 @@
       <!-- Gastos variables -->
       <div id="varView" class="tab-view" style="display: none;">
         <div class="table-wrap">
-          <table class="supp-table">
-            <div class="tabs">
+          <div class="tabs">
               <input type="button" value="Fixed Expenses" id="fixExpSelect" onclick="switchTab('fix')">
               <input type="button" value="Variable Expenses" id="varExpSelect">
             </div>
+                <table class="supp-table">
             <thead>
               <tr>
                 <th>Expense</th>
@@ -89,13 +91,13 @@
           </table>
 
           <div class="menu-list">
-            <label for="varFilter1">Expense:</label></br>
+            <label for="varFilter1">Expense:</label><br>
             <div class="split-select">
               <select id="varFilter1" name="varFilter1">
                 <option value="">-- All --</option>
               </select>
             </div>
-            <label for="varFilter2">Date:</label></br>
+            <label for="varFilter2">Date:</label><br>
             <div class="split-select">
               <select id="varFilter2" name="varFilter2">
                 <option value="">-- All --</option>
@@ -114,7 +116,10 @@
   </div>
 
   <script src="js/config.js"></script>
-  <script src="js/expenses.js"></script>
+  <!-- Cargar primero el componente original y después su adaptador. -->
+    <script src="js/components/logHistory.js"></script>
+    <script src="js/components/tableActions.js"></script>
+    <script src="js/expenses.js"></script>
   <script src="js/navigation.js"></script>
 </body>
 </html>

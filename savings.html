@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plantilla Base</title>
+  <title>Savings</title>
   <link rel="stylesheet" href="css/savings.css" />
+  <!-- Estilos compartidos para seleccionar filas y mostrar acciones. -->
+  <link rel="stylesheet" href="css/components/table-actions.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,9 +31,11 @@
       </div>
 
     <div class="savingsInfo">
+      <p class="wallet-api-notice">Demo savings plans — not connected to the API.</p>
                 <div class="table-wrapper">
                     <table class="savings-table">
                         <caption>TOTAL SAVINGS</caption>
+                        <thead>
                         <tr>
                             <th>PAYMENT</th>
                             <th>CREATION DATE</th>
@@ -45,32 +49,8 @@
                             <th>REMAINING AMOUNT</th>
             
                         </tr>
-                        <tr>
-                            <td>Salary</td>
-                            <td>$3000</td>
-                            <td>Monthly</td>
-                            <td>Salary</td>
-                            <td>$3000</td>
-                            <td>Monthly</td>
-                            <td>Salary</td>
-                            <td>$3000</td>
-                            <td>Monthly</td>
-                            <td>Salary</td>
-                        
-                        </tr>
-                        <tr>
-                            <td>Salary</td>
-                            <td>$3000</td>
-                            <td>Monthly</td>
-                            <td>Salary</td>
-                            <td>$3000</td>
-                            <td>Monthly</td>
-                            <td>Salary</td>
-                            <td>$3000</td>
-                            <td>Monthly</td>
-                            <td>Salary</td>
-                        
-                        </tr>
+                        </thead>
+                        <tbody id="savingsBody"></tbody>
                     </table>
                 </div>
             </div>
@@ -82,7 +62,11 @@
     </div>
   </div>
 
-<script src="js/navigation.js"></script>
+<!-- Cargar primero el componente original y después su adaptador. -->
+    <script src="js/components/logHistory.js"></script>
+    <script src="js/components/tableActions.js"></script>
+    <script src="js/savings.js"></script>
+    <script src="js/navigation.js"></script>
 
 </body>
 </html>

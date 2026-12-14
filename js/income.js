@@ -172,34 +172,70 @@ if (resExtra.ok) {
     }
   }
 
+
+  // Configuración específica de Fixed income: no repetimos la selección ni el modal.
+  const fixedActions = window.createWalletTable({
+    key: "fixedIncome",
+    selector: ".fixed-table",
+    title: "Fixed income",
+    columns: ["name", "reason", "quantity", "period"],
+    editUrl: item => "newIncome.html?id=" + encodeURIComponent(item.id),
+    describeRecord: item => `${item.name} — ${item.quantity}`,
+    warning: "Deleting this fixed record may also affect its associated payments. This action cannot be undone.",
+    // Hasta definir el endpoint, esta función muestra un aviso y NO borra datos.
+    deleteRecord: item => window.deleteWalletRecord("fixedIncome", item, window.apiFetch),
+    onDeleted: item => {
+      // Solo se ejecuta después de DELETE real (HTTP 204).
+      allFijos = allFijos.filter(record => String(record.id) !== String(item.id));
+      const nameFilter = document.getElementById("fixFilter1");
+      const secondFilter = document.getElementById("fixFilter2");
+      const previousName = nameFilter.value;
+      const previousSecond = secondFilter.value;
+      fillFiltersFix(allFijos);
+      nameFilter.value = [...nameFilter.options].some(o => o.value === previousName) ? previousName : "";
+      secondFilter.value = [...secondFilter.options].some(o => o.value === previousSecond) ? previousSecond : "";
+      renderFijos(allFijos.filter(record =>
+        (!nameFilter.value || String(record.name) === nameFilter.value) &&
+        (!secondFilter.value || String(record.period) === secondFilter.value)
+      ));
+    }
+  });
+
+  // Configuración específica de Supplemental income: no repetimos la selección ni el modal.
+  const otherActions = window.createWalletTable({
+    key: "supplementalIncome",
+    selector: ".supp-table",
+    title: "Supplemental income",
+    columns: ["name", "quantity", "date"],
+    editUrl: item => "newSuppIncome.html?id=" + encodeURIComponent(item.id),
+    describeRecord: item => `${item.name} — ${item.quantity}`,
+    
+    // Hasta definir el endpoint, esta función muestra un aviso y NO borra datos.
+    deleteRecord: item => window.deleteWalletRecord("supplementalIncome", item, window.apiFetch),
+    onDeleted: item => {
+      // Solo se ejecuta después de DELETE real (HTTP 204).
+      allExtra = allExtra.filter(record => String(record.id) !== String(item.id));
+      const nameFilter = document.getElementById("suppFilter1");
+      const secondFilter = document.getElementById("suppFilter2");
+      const previousName = nameFilter.value;
+      const previousSecond = secondFilter.value;
+      fillFiltersSupp(allExtra);
+      nameFilter.value = [...nameFilter.options].some(o => o.value === previousName) ? previousName : "";
+      secondFilter.value = [...secondFilter.options].some(o => o.value === previousSecond) ? previousSecond : "";
+      renderExtra(allExtra.filter(record =>
+        (!nameFilter.value || String(record.name) === nameFilter.value) &&
+        (!secondFilter.value || String(record.date) === secondFilter.value)
+      ));
+    }
+  });
+
+  // Las filas se generan mediante el componente común (texto seguro, clic y teclado).
   function renderFijos(data) {
-    const tbody = document.querySelector(".fixed-table tbody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    data.forEach((item) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${item.name}</td><td>${item.reason || ""}</td><td>${item.quantity}</td><td>${item.period || ""}</td>`;
-      tr.style.cursor = "pointer";
-      tr.addEventListener("click", () => {
-        window.location.href = `newIncome.html?id=${item.id}`;
-      });
-      tbody.appendChild(tr);
-    });
+    fixedActions.render(data);
   }
 
   function renderExtra(data) {
-    const tbody = document.querySelector(".supp-table tbody");
-    if (!tbody) return;
-    tbody.innerHTML = "";
-    data.forEach((item) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${item.name}</td><td>${item.quantity}</td><td>${item.date}</td>`;
-      tr.style.cursor = "pointer";
-      tr.addEventListener("click", () => {
-        window.location.href = `newSuppIncome.html?id=${item.id}`;
-      });
-      tbody.appendChild(tr);
-    });
+    otherActions.render(data);
   }
 
   function fillFiltersFix(data) {
@@ -267,6 +303,10 @@ const filtered = allExtra.filter((i) =>
 
   // 7) Tabs
   window.switchTab = (tab) => {
+    // No cambiar de pestaña con un DELETE en curso.
+    if (fixedActions.isDeleting() || otherActions.isDeleting()) return;
+    fixedActions.clearSelection();
+    otherActions.clearSelection();
     currentTab = tab;
     const fixView  = document.getElementById("fixView");
     const suppView = document.getElementById("suppView");
