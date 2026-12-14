@@ -61,6 +61,17 @@ input::placeholder, textarea::placeholder { color: var(--color-muted); opacity: 
   pointer-events: none;
 }
 select option { background: var(--color-surface); color: var(--color-text); }
+/* Opción seleccionada del dropdown */
+select option:checked {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* Al pasar el cursor sobre una opción */
+select option:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
 input[type="checkbox"], input[type="radio"] { accent-color: var(--color-accent); }
 .group .checkbox { display: flex; align-items: center; gap: 8px; }
 .group input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; flex: 0 0 auto; }
@@ -71,3 +82,38 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--color-accent);
   .split-select, .info-box, .form-row input { flex: 0 1 auto; width: 100%; }
 }
 .info-box input, .form-row input, input[type="number"] { font-variant-numeric: tabular-nums; }
+@supports (appearance: base-select) {
+
+    /* Permite personalizar el menú desplegable. */
+    .split-select select,
+    .split-select select::picker(select) {
+        appearance: base-select;
+    }
+
+    /* Oculta la flecha nativa para conservar la nuestra. */
+    .split-select select::picker-icon {
+        display: none;
+    }
+
+    /* Diseño del menú desplegado. */
+    .split-select select::picker(select) {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-control);
+    }
+
+    /* Opciones del menú. */
+    .split-select option {
+        padding: 10px 12px;
+        background: var(--color-surface);
+        color: var(--color-text);
+    }
+
+    /* Opción seleccionada, hover y navegación con teclado. */
+    .split-select option:checked,
+    .split-select option:hover,
+    .split-select option:focus-visible {
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+    }
+}

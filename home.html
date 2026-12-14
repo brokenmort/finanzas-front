@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,30 +65,51 @@
 
 </button>
 
-  <!-- Menú inferior -->
-  <div class="bottom-bar">
+<!-- Menú inferior -->
+<div class="bottom-bar">
+
+    <!-- Acceso a la cartera -->
     <a href="wallet.html">
-      <div class="wallet">
-        <i class="bi bi-cash-coin"></i>
-        <div class="hidden-text">WALLET</div>
-      </div>
+        <div class="wallet">
+            <i class="bi bi-cash-coin"></i>
+
+            <!-- Identifica el texto que se traducirá -->
+            <div class="hidden-text" data-i18n="wallet">
+                Cartera
+            </div>
+        </div>
     </a>
+
+    <!-- Acceso al inicio -->
     <a href="#">
-      <div class="home">
-        <i class="bi bi-house-fill"></i>
-        <div class="hidden-text">HOME</div>
-      </div>
+        <div class="home">
+            <i class="bi bi-house-fill"></i>
+
+            <!-- Traducción del texto Inicio -->
+            <div class="hidden-text" data-i18n="home">
+                Inicio
+            </div>
+        </div>
     </a>
+
+    <!-- Acceso a los informes -->
     <a href="report.html">
-      <div class="report">
-        <i class="bi bi-clipboard-data-fill"></i>
-        <div class="hidden-text">REPORT</div>
-      </div>
+        <div class="report">
+            <i class="bi bi-clipboard-data-fill"></i>
+
+            <!-- Traducción del texto Informes -->
+            <div class="hidden-text" data-i18n="reports">
+                Informes
+            </div>
+        </div>
     </a>
-  </div>
+
+</div>
 
   <!-- Asociamos el JS externo -->
   <script src="js/config.js"></script>
   <script src="js/home.js"></script>
+  <!-- Componente encargado de gestionar las traducciones -->
+<script src="js/components/i18n.js"></script>
 </body>
 </html>
