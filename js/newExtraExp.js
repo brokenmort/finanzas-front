@@ -1,5 +1,6 @@
 // newExtraExp.js
-// CRUD de Egresos Extra (crear, editar, borrar) contra backend cross-origin.
+// CRUD de Egresos Extra (crear y editar) contra backend cross-origin.
+// - La eliminación se gestiona ahora desde las tablas principales (tableActions.js).
 // - Usa window.API_BASE (inyectado por js/config.js).
 // - Resuelve URL de imagen de perfil (absoluta/relativa).
 // - Maneja modales de confirmacion/exito y errores legibles.
@@ -22,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const imgEl  = document.getElementById('baseProfileImage');
 
   const addBtn = document.getElementById('add-btn');
-  const deleteBtn = document.getElementById('delete-btn');
+
   const confirmModal = document.getElementById('confirmModal');
   const successModal = document.getElementById('successModal');
   const confirmChangesBtn = document.getElementById('confirmChangesBtn');
@@ -79,12 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const today = new Date().toISOString().split('T')[0];
   if (!id && dateInput) dateInput.value = today;
 
-  // 8) Modo edicion: precarga y borrar
+  // 8) Modo edicion: precarga de datos
   if (id) {
     if (addBtn) addBtn.value = "Save Changes";
     if (confirmText) confirmText.textContent = "Do you want to update this extra expense?";
     if (successText) successText.textContent = "The extra expense was updated successfully!";
-    if (deleteBtn) deleteBtn.style.display = "inline-block";
 
     (async () => {
       try {
@@ -102,27 +102,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     })();
 
-    if (deleteBtn) {
-      deleteBtn.onclick = async () => {
-        if (!confirm("Delete this extra expense?")) return;
-        try {
-          const resp = await fetch(`${API_BASE}/api/EgresosExtra/${id}/`, {
-            method: "DELETE",
-            headers: { 'Authorization': 'Bearer ' + token }
-          });
-          if (!resp.ok) throw new Error(await parseError(resp));
-          window.location.href = "expenses.html";
-        } catch (err) {
-          alert("Error: " + (err?.message || String(err)));
-        }
-      };
-    }
   } else {
     // Modo crear
     if (addBtn) addBtn.value = "Add extra expense";
     if (confirmText) confirmText.textContent = "Do you want to create this extra expense?";
     if (successText) successText.textContent = "The extra expense was created successfully!";
-    if (deleteBtn) deleteBtn.style.display = "none";
   }
 
   // 9) Modales

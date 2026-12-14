@@ -21,7 +21,7 @@
   max-width: 100%;
   transition: background-color var(--motion);
 }
-.tab-btn.active, #fixIncm, #fixExp, #logDetails {
+.tab-btn.active, #fixIncm, #fixExp, #logDetails, #suppIncmSelect, #varExpSelect, #historyTableSelect {
   background: var(--color-accent-soft);
   border-color: var(--color-accent);
   color: var(--color-accent);

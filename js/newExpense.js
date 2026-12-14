@@ -1,5 +1,6 @@
 // newExpense.js
-// CRUD de Egresos Fijos (crear, editar, borrar) contra el backend cross-origin.
+// CRUD de Egresos Fijos (crear y editar) contra el backend cross-origin.
+// - La eliminación se gestiona ahora desde las tablas principales (tableActions.js).
 // - Usa window.API_BASE (inyectado por js/config.js).
 // - Resuelve correctamente la URL de imagen de perfil (absoluta/relativa).
 // - Muestra modales de confirmacion/exito y errores legibles.
@@ -22,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const imgEl  = document.getElementById('baseProfileImage');
 
   const addBtn = document.getElementById('add-btn');
-  const deleteBtn = document.getElementById('delete-btn');
+
   const confirmModal = document.getElementById('confirmModal');
   const successModal = document.getElementById('successModal');
   const confirmChangesBtn = document.getElementById('confirmChangesBtn');
@@ -75,12 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })();
 
-  // 7) Modo edicion: precargar datos y habilitar borrar
+  // 7) Modo edicion: precargar datos
   if (id) {
     if (addBtn) addBtn.value = "Save Changes";
     if (confirmText) confirmText.textContent = "Do you want to update this expense?";
     if (successText) successText.textContent = "The expense was updated successfully!";
-    if (deleteBtn) deleteBtn.style.display = "inline-block";
 
     (async () => {
       try {
@@ -98,27 +98,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     })();
 
-    if (deleteBtn) {
-      deleteBtn.onclick = async () => {
-        if (!confirm("Delete this fixed expense?")) return;
-        try {
-          const resp = await fetch(`${API_BASE}/api/EgresosFijos/${id}/`, {
-            method: "DELETE",
-            headers: { 'Authorization': 'Bearer ' + token }
-          });
-          if (!resp.ok) throw new Error(await parseError(resp));
-          window.location.href = "expenses.html";
-        } catch (err) {
-          alert("Error: " + (err?.message || String(err)));
-        }
-      };
-    }
   } else {
     // Modo crear: textos por defecto
     if (addBtn) addBtn.value = "Add expense";
     if (confirmText) confirmText.textContent = "Do you want to create this expense?";
     if (successText) successText.textContent = "The expense was created successfully!";
-    if (deleteBtn) deleteBtn.style.display = "none";
   }
 
   // 8) Modales

@@ -8,13 +8,44 @@
     window.isWalletRecordId = value =>
         value != null && /^[0-9]+$/.test(String(value));
 
-    // Único lugar donde configuraremos los DELETE cuando existan.
-    // null significa que NO se realiza ninguna petición de eliminación.
+    // Valida el ID antes de construir una ruta de eliminación.
+    // Evita enviar una petición DELETE a una URL de listado accidentalmente.
+    function recordId(item) {
+        if (!window.isWalletRecordId(item?.id)) {
+            throw new Error("Invalid record ID. No record was removed.");
+        }
+        return encodeURIComponent(String(item.id));
+    }
+
+    // expenses.js usa authFetch(url), que requiere la URL completa.
+    // Obtenemos el servidor de config.js; nunca enviamos DELETE a Live Server
+    // por accidente si falta la configuración de la API.
+    function expenseApiUrl(path) {
+        const base = window.API_BASE;
+        if (typeof base !== "string" || !base.trim()) {
+            throw new Error("API_BASE not configured. No record was removed.");
+        }
+        return base.trim().replace(/\/+$/, "") + path;
+    }
+
+    // Endpoints ya utilizados por los cuatro formularios de edición.
+    // Income usa apiFetch(path), por lo que recibe solo la ruta.
+    // Expenses usa authFetch(url), por lo que recibe la URL completa.
+    // Los endpoints anidados de logs y los ahorros siguen pendientes.
     const deleteEndpoints = {
-        fixedIncome: null,
-        supplementalIncome: null,
-        fixedExpense: null,
-        variableExpense: null,
+        // Fixed Income (newIncome.js)
+        fixedIncome: item => `/api/IngresosFijos/${recordId(item)}/`,
+
+        // Supplemental Income (newSuppIncome.js)
+        supplementalIncome: item => `/api/IngresosExtra/${recordId(item)}/`,
+
+        // Fixed Expenses (newExpense.js)
+        fixedExpense: item => expenseApiUrl(`/api/EgresosFijos/${recordId(item)}/`),
+
+        // Variable Expenses (newExtraExp.js)
+        variableExpense: item => expenseApiUrl(`/api/EgresosExtra/${recordId(item)}/`),
+
+        // Pendientes: no se realizan peticiones DELETE de estos tipos.
         paymentLog: null,
         savingsGoal: null,
         savingsLog: null
@@ -30,8 +61,9 @@
         // autenticada de la página (nunca con la identidad de otra fila).
         const response = await request(endpoint(record), { method: "DELETE" });
 
-        // El registro solo desaparece después de una confirmación real.
-        if (response.status !== 204) {
+        // DELETE síncrono: 204 (sin contenido) o 200 (con respuesta).
+        // No aceptamos 202: significa que la operación aún puede estar pendiente.
+        if (response.status !== 204 && response.status !== 200) {
             throw new Error("Unable to delete record. HTTP " + response.status);
         }
     };

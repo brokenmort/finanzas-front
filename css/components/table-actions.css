@@ -125,14 +125,21 @@ table.wallet-action-table .log-row-action-slot .wallet-edit-button {
 table.wallet-action-table .log-row-action-slot button i { color: inherit; }
 
 @media (hover: hover) and (pointer: fine) {
+
+    /* Hover de la papelera */
     table.wallet-action-table .log-row-action-slot .wallet-trash-button:hover {
-        color: var(--color-danger-hover, #fda4af);
-        background: transparent;
+        background: var(--color-danger);   /* Rellena el fondo de rojo. */
+        color: var(--color-bg);             /* Icono oscuro. */
+        border-color: var(--color-danger); /* Conserva el borde rojo. */
     }
+
+    /* Hover del lápiz */
     table.wallet-action-table .log-row-action-slot .wallet-edit-button:hover {
-        color: var(--color-accent-hover);
-        background: transparent;
+        background: var(--color-accent);   /* Rellena el fondo de esmeralda. */
+        color: var(--color-bg);            /* Icono oscuro. */
+        border-color: var(--color-accent); /* Conserva el borde esmeralda. */
     }
+
 }
 
 /* Los botones ocultos no deben aparecer por display:inline-flex. */
