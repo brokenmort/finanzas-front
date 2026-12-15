@@ -35,9 +35,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const convertCheckbox = document.getElementById("convertToFixed");//NUEVO
 
-  const dateInput = document.getElementById('date');
-  const today = new Date().toISOString().split('T')[0];
-  if (dateInput && !id) dateInput.value = today; // fecha por defecto en crear
+// Localiza el campo de fecha mediante su ID.
+const dateInput = document.getElementById("date");
+
+// Obtiene la fecha actual del dispositivo.
+const now = new Date();
+
+// Obtiene el año actual.
+const year = now.getFullYear();
+
+// Obtiene el mes y agrega un cero si es necesario.
+const month = String(now.getMonth() + 1).padStart(2, "0");
+
+// Obtiene el día y agrega un cero si es necesario.
+const day = String(now.getDate()).padStart(2, "0");
+
+// Construye la fecha en el formato requerido por input type="date".
+const today = `${year}-${month}-${day}`;
+
+// Autocompleta la fecha únicamente al crear un ingreso nuevo.
+// Si estamos editando, conserva la fecha original del registro.
+if (dateInput && !id) {
+    dateInput.value = today;
+}
 
   // 5) Helpers
   const resolveImageUrl = (raw) => {
