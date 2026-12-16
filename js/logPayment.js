@@ -235,15 +235,21 @@ confirmChangesBtn.onclick = async () => {
 
     try {
 
-        // Construye la dirección del endpoint.
-        const url =
-            `${API_BASE}/api/EgresosFijos/${expenseId}/pagos/`;
+// Endpoint encargado de registrar los pagos de egresos.
+const url = `${API_BASE}/api/EgresoPago/`;
 
-        // Recopila los datos del formulario.
-        const body = JSON.stringify({
-            amount: amountInput.value,
-            date: dateInput.value
-        });
+// Construimos los datos que necesita Django.
+const body = JSON.stringify({
+
+    // ID del egreso fijo seleccionado en el dropdown.
+    egreso_fijo: Number(expenseId),
+
+    // Importe del pago.
+    amount: amountInput.value,
+
+    // Fecha seleccionada por el usuario.
+    date: dateInput.value
+});
 
         // Muestra en consola la URL y los datos enviados.
         console.log("Endpoint:", url);

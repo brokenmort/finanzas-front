@@ -1,0 +1,15 @@
+- tableActions.js: controla el comportamiento reutilizable de los botones de las tablas.
+- table-actions.css: controla su apariencia visual.
+- income.js: decide qué botones necesita específicamente la página de ingresos.
+
+Para el dropdown
+    /* Establece la posición debajo del select */
+    position-area: block-end span-inline-end;
+
+    /* Evita que el navegador cambie automáticamente
+       la dirección de apertura del menú */
+    position-try-fallbacks: none;
+
+    /* Establece una separación entre el select
+       y el menú desplegable */
+    margin-top: 6px;

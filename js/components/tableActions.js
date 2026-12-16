@@ -45,8 +45,10 @@
         // Variable Expenses (newExtraExp.js)
         variableExpense: item => expenseApiUrl(`/api/EgresosExtra/${recordId(item)}/`),
 
+        // Endpoint para eliminar un registro del historial de pagos.
+        paymentLog: item => expenseApiUrl(`/api/EgresoPago/${recordId(item)}/`),
+
         // Pendientes: no se realizan peticiones DELETE de estos tipos.
-        paymentLog: null,
         savingsGoal: null,
         savingsLog: null
     };
@@ -195,6 +197,33 @@
                     if (!history.isDeleting()) window.location.href = config.editUrl(record);
                 });
                 slot.prepend(edit);
+
+                // Solo la tabla que configure convertUrl tendrá el nuevo botón.
+                // La clase permite reservar espacio para tres iconos.
+                if (typeof config.convertUrl === "function") {
+                    slot.classList.add("wallet-has-convert");
+
+                    const convert = iconButton(
+                        id("convert-" + index),
+                        "wallet-convert-button",
+                        "Crear ingreso fijo a partir de este ingreso extra",
+                        "bi-arrow-left-right"
+                    );
+
+                    convert.addEventListener("click", event => {
+                        // Pulsar el icono no debe deseleccionar la fila.
+                        event.stopPropagation();
+
+                        // Comprueba selección y evita navegar durante un DELETE.
+                        if (history.isDeleting() || !row.classList.contains("is-selected")) return;
+
+                        // Solo abre el formulario. Aquí NO guardamos ni borramos registros.
+                        window.location.href = config.convertUrl(record);
+                    });
+
+                    // El icono queda entre el lápiz y la papelera de la fila.
+                    slot.append(convert);
+                }
             });
         }
 

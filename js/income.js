@@ -208,6 +208,11 @@ if (resExtra.ok) {
     title: "Supplemental income",
     columns: ["name", "quantity", "date"],
     editUrl: item => "newSuppIncome.html?id=" + encodeURIComponent(item.id),
+
+    // Solo los ingresos extra ofrecen esta acción.
+    // Enviamos el ID, no los datos financieros, a través de la URL.
+    // newIncome.js consultará el registro de forma autenticada.
+    convertUrl: item => "newIncome.html?fromExtra=" + encodeURIComponent(item.id),
     describeRecord: item => `${item.name} — ${item.quantity}`,
     
     // Hasta definir el endpoint, esta función muestra un aviso y NO borra datos.

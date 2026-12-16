@@ -8,7 +8,7 @@
 }
 .contenedor .button input,
 .modal-content button,
-#search-btn, #suppSearchBtn, #fixSearchBtn,
+#search-btn, #suppSearchBtn, #fixSearchBtn, #varSearchBtn,
 #edit-btn, #save-btn, #add-btn, #cancel-btn,
 .custom-file-upload {
   min-height: var(--control-height);
@@ -28,7 +28,7 @@
 .contenedor .button a { text-decoration: none; }
 .contenedor .button a input { width: 100%; }
 .contenedor .button input:hover, .modal-content button:hover,
-#search-btn:hover, #suppSearchBtn:hover, #fixSearchBtn:hover,
+#search-btn:hover, #suppSearchBtn:hover, #fixSearchBtn:hover, #varSearchBtn:hover,
 #edit-btn:hover, #save-btn:hover, #add-btn:hover, #cancel-btn:hover,
 .custom-file-upload:hover { background: var(--color-accent-hover); }
 #cancel-btn, .contenedor .button #cancel-btn {

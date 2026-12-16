@@ -33,31 +33,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const confirmText = document.getElementById("confirmText");
   const successText = document.getElementById("successText");
 
-  const convertCheckbox = document.getElementById("convertToFixed");//NUEVO
+  // El input date acepta el formato AAAA-MM-DD.
+  // Usamos la fecha LOCAL, no UTC (toISOString), para evitar desfases a medianoche.
+  const dateInput = document.getElementById("date");
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  const today = `${year}-${month}-${day}`;
 
-// Localiza el campo de fecha mediante su ID.
-const dateInput = document.getElementById("date");
-
-// Obtiene la fecha actual del dispositivo.
-const now = new Date();
-
-// Obtiene el año actual.
-const year = now.getFullYear();
-
-// Obtiene el mes y agrega un cero si es necesario.
-const month = String(now.getMonth() + 1).padStart(2, "0");
-
-// Obtiene el día y agrega un cero si es necesario.
-const day = String(now.getDate()).padStart(2, "0");
-
-// Construye la fecha en el formato requerido por input type="date".
-const today = `${year}-${month}-${day}`;
-
-// Autocompleta la fecha únicamente al crear un ingreso nuevo.
-// Si estamos editando, conserva la fecha original del registro.
-if (dateInput && !id) {
-    dateInput.value = today;
-}
+  // Solo al crear un ingreso: en edición se conserva su fecha registrada.
+  if (dateInput && !id) dateInput.value = today;
 
   // 5) Helpers
   const resolveImageUrl = (raw) => {
@@ -107,19 +93,6 @@ if (dateInput && !id) {
     if (addBtn) addBtn.value = "Guardar Cambios";
     if (confirmText) confirmText.textContent = "¿Deseas guardar los cambios de este ingreso extra?";
     if (successText) successText.textContent = "¡El ingreso extra se actualizó correctamente!";
-    if (convertCheckbox) { //NUEVO
-  convertCheckbox.addEventListener("change", () => {
-    if (convertCheckbox.checked) {
-      confirmText.textContent =
-        "Este ingreso dejará de ser extra y se convertirá en ingreso fijo. ¿Deseas continuar?";
-    } else {
-      confirmText.textContent = id
-        ? "¿Deseas guardar los cambios de este ingreso extra?"
-        : "¿Deseas crear este ingreso extra?";
-    }
-  });
-}
-
     (async () => {
       try {
         const res = await fetch(`${API_BASE}/api/IngresosExtra/${id}/`, {
@@ -130,7 +103,9 @@ if (dateInput && !id) {
         document.getElementById("incomeType").value = data.name || "";
         document.getElementById("description").value = data.reason || "";
         document.getElementById("amount").value = data.quantity ?? "";
-        document.getElementById("date").value = data.date || today;
+        // La fecha de un registro antiguo debe mantenerse, no sustituirse por hoy.
+        // Si el backend envía una fecha con hora, solo tomamos AAAA-MM-DD.
+        dateInput.value = typeof data.date === "string" ? data.date.slice(0, 10) : "";
       } catch (err) {
         alert("Error: " + (err?.message || String(err)));
       }
@@ -167,40 +142,7 @@ if (dateInput && !id) {
       if (!payload.quantity || isNaN(Number(payload.quantity))) { alert("El monto debe ser numérico"); return; }
       if (!payload.date) { alert("La fecha es requerida"); return; }
 
-      // 👉 CONVERSIÓN A INGRESO FIJO
-if (convertCheckbox && convertCheckbox.checked) {
-  const fixedIncomeData = {
-    name: payload.name,
-    reason: payload.reason,
-    quantity: payload.quantity,
-    date: payload.date
-  };
-
-  // Guardar temporalmente
-  localStorage.setItem(
-    "convertToFixedIncome",
-    JSON.stringify(fixedIncomeData)
-  );
-
-  // Cerrar modal y redirigir
-  setModal(confirmModal, false);
-  window.location.href = "newIncome.html";
-  return; // ⛔ no crear ingreso extra
-} //NUEVO
-
-document.addEventListener("DOMContentLoaded", () => {
-  const data = localStorage.getItem("convertToFixedIncome");
-  if (!data) return;
-
-  const income = JSON.parse(data);
-
-  document.getElementById("incomeType").value = income.name;
-  document.getElementById("description").value = income.reason;
-  document.getElementById("amount").value = income.quantity;
-  document.getElementById("date").value = income.date;
-
-  localStorage.removeItem("convertToFixedIncome");
-});//NUEVO
+      // La conversión ahora se inicia en la tabla de ingresos extra.
 
       const url = id ? `${API_BASE}/api/IngresosExtra/${id}/` : `${API_BASE}/api/IngresosExtra/`;
       const method = id ? "PUT" : "POST";

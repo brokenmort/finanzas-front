@@ -93,9 +93,19 @@ table.wallet-action-table .log-row-action-slot.wallet-has-edit {
     flex-basis: 92px;
 }
 
+/* En ingresos extra hay tres iconos: 3 x 44px + 2 x 4px = 140px.
+   El espacio se reserva antes de seleccionar para evitar saltos de la tabla. */
+table.wallet-action-table .log-row-action-slot.wallet-has-convert {
+    min-width: 140px;
+    flex-basis: 140px;
+    /* El lapiz no cambia de posicion cuando aparece la papelera. */
+    justify-content: flex-start;
+}
+
 /* Estilo de botones de icono: fondo transparente y bordes delineados. */
 table.wallet-action-table .log-row-action-slot .wallet-trash-button,
-table.wallet-action-table .log-row-action-slot .wallet-edit-button {
+table.wallet-action-table .log-row-action-slot .wallet-edit-button,
+table.wallet-action-table .log-row-action-slot .wallet-convert-button {
     appearance: none;
     box-sizing: border-box;
     display: inline-flex;
@@ -118,9 +128,25 @@ table.wallet-action-table .log-row-action-slot .wallet-trash-button {
     color: var(--color-danger, #fb7185);
     background: transparent;
 }
-table.wallet-action-table .log-row-action-slot .wallet-edit-button {
+table.wallet-action-table .log-row-action-slot .wallet-edit-button,
+table.wallet-action-table .log-row-action-slot .wallet-convert-button {
     color: var(--color-accent);
     background: transparent;
+}
+
+/* El icono de conversión se oculta sin quitar su espacio.
+   visibility:hidden también evita que pueda recibir foco del teclado. */
+table.wallet-action-table .wallet-convert-button {
+    visibility: hidden;
+    pointer-events: none;
+    transition: background-color var(--motion), color var(--motion);
+}
+
+/* logHistory.js aplica is-selected al seleccionar una fila.
+   Por eso funciona también con toque o teclado, sin depender de hover. */
+table.wallet-action-table tr.is-selected .wallet-convert-button {
+    visibility: visible;
+    pointer-events: auto;
 }
 table.wallet-action-table .log-row-action-slot button i { color: inherit; }
 
@@ -133,8 +159,9 @@ table.wallet-action-table .log-row-action-slot button i { color: inherit; }
         border-color: var(--color-danger); /* Conserva el borde rojo. */
     }
 
-    /* Hover del lápiz */
-    table.wallet-action-table .log-row-action-slot .wallet-edit-button:hover {
+    /* Hover del lápiz y de la conversión: mismo estilo esmeralda. */
+    table.wallet-action-table .log-row-action-slot .wallet-edit-button:hover,
+    table.wallet-action-table .log-row-action-slot .wallet-convert-button:hover {
         background: var(--color-accent);   /* Rellena el fondo de esmeralda. */
         color: var(--color-bg);            /* Icono oscuro. */
         border-color: var(--color-accent); /* Conserva el borde esmeralda. */
