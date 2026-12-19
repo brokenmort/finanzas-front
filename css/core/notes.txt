@@ -13,3 +13,10 @@ Para el dropdown
     /* Establece una separación entre el select
        y el menú desplegable */
     margin-top: 6px;
+
+
+
+
+
+    TERMINOLOGIA:
+    Navegacion jerarquica

@@ -169,7 +169,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (adminBtn) {
           const isAdmin = !!(data && (data.is_staff || data.is_superuser));
           if (isAdmin) {
-            adminBtn.style.display = "inline-block";
+            // Muestra el botón utilizando Flexbox
+// para centrar correctamente el icono.
+adminBtn.style.display = "inline-flex";
             adminBtn.addEventListener("click", (e) => {
               e.preventDefault();
               e.stopPropagation();

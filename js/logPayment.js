@@ -371,23 +371,42 @@ const body = JSON.stringify({
     paymentsTable.showTableMessage("Loading payments...");
     const records = [];
     try {
-      // Consultamos los pagos de cada gasto fijo.
-      for (const expense of egresosFijos) {
-        const res = await authFetch(
-          `${API_BASE}/api/EgresosFijos/${encodeURIComponent(expense.id)}/pagos/`
-        );
-        if (!res.ok) throw new Error("Unable to load payments. HTTP " + res.status);
-        const payload = await res.json();
-        const rows = Array.isArray(payload) ? payload : payload.results;
-        if (!Array.isArray(rows)) throw new Error("Invalid API response");
-        rows.forEach(pago => records.push({
-          expenseId: expense.id,   // Identifica el gasto fijo.
-          id: pago.id,             // Identifica el registro que se puede borrar.
-          name: expense.name,
-          amount: pago.amount,
-          date: pago.date
-        }));
-      }
+// Consultamos todos los pagos registrados.
+const res = await authFetch(`${API_BASE}/api/EgresoPago/`);
+
+// Comprobamos que la respuesta sea correcta.
+if (!res.ok) {
+    throw new Error("Unable to load payments. HTTP " + res.status);
+}
+
+// Convertimos la respuesta de Django en JSON.
+const payload = await res.json();
+
+// Admitimos respuestas directas o paginadas.
+const rows = Array.isArray(payload) ? payload : payload.results;
+
+// Validamos que los datos sean un array.
+if (!Array.isArray(rows)) {
+    throw new Error("Invalid API response");
+}
+
+// Recorremos los pagos recibidos.
+rows.forEach(pago => {
+
+    // Buscamos el egreso fijo al que pertenece cada pago.
+    const expense = egresosFijos.find(
+        e => String(e.id) === String(pago.egreso_fijo)
+    );
+
+    // Agregamos el pago al historial.
+    records.push({
+        expenseId: pago.egreso_fijo,
+        id: pago.id,
+        name: expense?.name || "Egreso desconocido",
+        amount: pago.amount,
+        date: pago.date
+    });
+});
       allPagos = records;
       populateDates();
     } catch (error) {

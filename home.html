@@ -9,17 +9,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Icono de la aplicación en la pestaña del navegador -->
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 </head>
 <body>
  
 
   <!-- Perfil -->
-<!-- Botón de administración -->
+<!-- Botón de acceso al panel de administración -->
 <button class="admin-btn"
         id="adminBtn"
+        type="button"
         style="display:none"
-        title="Administración">
-    Admin
+        title="Administración"
+        aria-label="Abrir panel de administración">
+
+    <!-- Icono de administración -->
+    <i class="bi bi-person-gear" aria-hidden="true"></i>
+
 </button>
 
 <!-- Perfil -->
